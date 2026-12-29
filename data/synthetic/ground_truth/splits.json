@@ -1,0 +1,17 @@
+{
+  "seed": "ati-synthetic-splits-v1",
+  "held_out_ratio": 0.45,
+  "customers": {
+    "CUST-2001": "development",
+    "CUST-2002": "development",
+    "CUST-2003": "development",
+    "CUST-2004": "held_out",
+    "CUST-2005": "held_out",
+    "CUST-2006": "held_out",
+    "CUST-2007": "development",
+    "CUST-2008": "held_out",
+    "CUST-2009": "held_out",
+    "CUST-2010": "development",
+    "CUST-2011": "development"
+  }
+}

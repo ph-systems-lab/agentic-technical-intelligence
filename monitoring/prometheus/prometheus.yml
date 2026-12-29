@@ -1,0 +1,55 @@
+# Prometheus scrape configuration for local development; compose.yaml mounts it read-only.
+#
+# Prometheus runs with host networking, so 127.0.0.1 below is this machine's loopback address, not
+# the container's: it reaches host-run processes and the host-networked vLLM services directly,
+# and none of them needs to listen on another address. On Docker Desktop for macOS, this requires
+# host networking to be enabled (see docs/grafana.md).
+#
+# Metric labels must never contain customer IDs, investigation IDs, prompts, credentials, or other
+# sensitive or high-cardinality values.
+#
+# Apply changes with: docker compose --profile monitoring restart prometheus
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["127.0.0.1:9090"]
+
+  # The local vLLM inference server: the vllm-rocm or vllm-cuda service from compose.yaml, or vLLM
+  # Metal started by scripts/run_local_mac.sh. It is down while no inference server runs. Scraped
+  # every 2 seconds, like the GPU job, so that short inference bursts are less likely to be missed.
+  - job_name: inference
+    scrape_interval: 2s
+    scrape_timeout: 2s
+    static_configs:
+      - targets: ["127.0.0.1:8002"]
+
+  # GPU utilization and memory: the gpu-metrics-rocm (node_exporter, port 9100) or gpu-metrics-cuda
+  # (DCGM exporter, port 9400) service from compose.yaml. Only the one for this machine's GPU runs;
+  # the other shows as down.
+  - job_name: gpu
+    scrape_interval: 2s
+    scrape_timeout: 2s
+    static_configs:
+      - targets: ["127.0.0.1:9100", "127.0.0.1:9400"]
+
+  # The API: request metrics, and the current job queue and investigation state, which it reads
+  # from PostgreSQL at each scrape.
+  - job_name: api
+    static_configs:
+      - targets: ["127.0.0.1:8000"]
+
+  # Investigation workers, each on its own WORKER_METRICS_PORT; the launchers give worker n port
+  # 9100 + n. The targets come from workers.json in the directory that compose.yaml mounts: the
+  # launchers write one target per worker from NUM_WORKERS to monitoring/prometheus/generated/, and
+  # Prometheus started without them reads the committed default, monitoring/prometheus/targets/,
+  # which lists workers 1 to 4 on 127.0.0.1. Prometheus reads the file again when it changes, and
+  # at least every 30 seconds, without a restart.
+  - job_name: worker
+    file_sd_configs:
+      - files: ["/etc/prometheus/targets/workers.json"]
+        refresh_interval: 30s

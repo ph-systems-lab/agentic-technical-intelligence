@@ -1,0 +1,25 @@
+{
+  "customers": [
+    {"reference": "CUST-1001", "name": "Example Analytics Ltd"},
+    {"reference": "CUST-1002", "name": "Brightline Retail Co."},
+    {"reference": "CUST-1003", "name": "Harbor Logistics Inc."}
+  ],
+  "engineers": [
+    {
+      "subject": "7f3c2a10-5d4e-4b8a-9c61-0a1b2c3d4e01",
+      "username": "alice",
+      "email": "alice.moreau@example.com",
+      "display_name": "Alice Moreau",
+      "customer_references": ["CUST-1001", "CUST-1002"],
+      "demo_operator": true
+    },
+    {
+      "subject": "7f3c2a10-5d4e-4b8a-9c61-0a1b2c3d4e02",
+      "username": "ben",
+      "email": "ben.okafor@example.com",
+      "display_name": "Ben Okafor",
+      "customer_references": ["CUST-1003"],
+      "demo_operator": false
+    }
+  ]
+}

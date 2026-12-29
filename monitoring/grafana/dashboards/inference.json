@@ -1,0 +1,725 @@
+{
+  "uid": "ati-inference",
+  "title": "Inference and GPU",
+  "description": "Local vLLM inference load and latency, and GPU utilization and memory.",
+  "tags": [
+    "ati"
+  ],
+  "editable": true,
+  "graphTooltip": 1,
+  "schemaVersion": 41,
+  "version": 1,
+  "timezone": "browser",
+  "panels": [
+    {
+      "type": "row",
+      "id": 1,
+      "title": "Inference (vLLM)",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "timeseries",
+      "id": 2,
+      "title": "Requests running and waiting",
+      "description": "Running: requests in vLLM's batch, the inference concurrency. Waiting: requests queued for scheduling capacity, such as KV cache space. Each point is the highest 2-second sample since the previous point, so short bursts stay visible when zoomed out. No data means Prometheus cannot scrape vLLM at 127.0.0.1:8002, for example because it is not running or, on macOS, vLLM Metal does not report this metric.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(max_over_time(vllm:num_requests_running[$__interval]))",
+          "legendFormat": "Running",
+          "range": true,
+          "refId": "A",
+          "interval": "2s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(max_over_time(vllm:num_requests_waiting[$__interval]))",
+          "legendFormat": "Waiting",
+          "range": true,
+          "refId": "B",
+          "interval": "2s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisSoftMin": 0
+          },
+          "decimals": 0
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Running"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Waiting"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "2s"
+    },
+    {
+      "type": "timeseries",
+      "id": 3,
+      "title": "KV cache usage",
+      "description": "Share of vLLM's KV cache that requests use; requests wait when it is full. vLLM reserves the cache's GPU memory at startup, so this, not VRAM use, shows memory pressure from requests. Each point is the highest 2-second sample since the previous point, so short bursts stay visible when zoomed out. No data means Prometheus cannot scrape vLLM at 127.0.0.1:8002, for example because it is not running or, on macOS, vLLM Metal does not report this metric.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 1,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max(max_over_time(vllm:kv_cache_usage_perc[$__interval]))",
+          "legendFormat": "KV cache used",
+          "range": true,
+          "refId": "A",
+          "interval": "2s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisSoftMin": 0
+          },
+          "max": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "2s"
+    },
+    {
+      "type": "timeseries",
+      "id": 4,
+      "title": "Time to first token",
+      "description": "Time from a request's arrival until vLLM produced its first token, including queueing and prefill: median and 95th percentile of the requests that finished recently. Gaps mean no requests. No data means Prometheus cannot scrape vLLM at 127.0.0.1:8002, for example because it is not running or, on macOS, vLLM Metal does not report this metric.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.5, sum by (le) (rate(vllm:time_to_first_token_seconds_bucket[$__rate_interval])))",
+          "legendFormat": "Median",
+          "range": true,
+          "refId": "A",
+          "interval": "2s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(vllm:time_to_first_token_seconds_bucket[$__rate_interval])))",
+          "legendFormat": "95th percentile",
+          "range": true,
+          "refId": "B",
+          "interval": "2s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisSoftMin": 0
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "2s"
+    },
+    {
+      "type": "timeseries",
+      "id": 5,
+      "title": "Request latency",
+      "description": "Time from a request's arrival until its last token: median and 95th percentile of the requests that finished recently. An investigation sends many requests. Gaps mean no requests. No data means Prometheus cannot scrape vLLM at 127.0.0.1:8002, for example because it is not running or, on macOS, vLLM Metal does not report this metric.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.5, sum by (le) (rate(vllm:e2e_request_latency_seconds_bucket[$__rate_interval])))",
+          "legendFormat": "Median",
+          "range": true,
+          "refId": "A",
+          "interval": "2s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(vllm:e2e_request_latency_seconds_bucket[$__rate_interval])))",
+          "legendFormat": "95th percentile",
+          "range": true,
+          "refId": "B",
+          "interval": "2s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisSoftMin": 0
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "2s"
+    },
+    {
+      "type": "timeseries",
+      "id": 6,
+      "title": "Token throughput",
+      "description": "Prompt tokens processed (prefill) and tokens generated (decode) per second, across all requests. No data means Prometheus cannot scrape vLLM at 127.0.0.1:8002, for example because it is not running or, on macOS, vLLM Metal does not report this metric.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 17,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(vllm:prompt_tokens_total[$__rate_interval]))",
+          "legendFormat": "Prompt (prefill)",
+          "range": true,
+          "refId": "A",
+          "interval": "2s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(vllm:generation_tokens_total[$__rate_interval]))",
+          "legendFormat": "Generated (decode)",
+          "range": true,
+          "refId": "B",
+          "interval": "2s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: tok/s",
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisSoftMin": 0
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "2s"
+    },
+    {
+      "type": "timeseries",
+      "id": 7,
+      "title": "Prefill and decode time per request",
+      "description": "Mean time requests spent processing their prompt (prefill) and generating tokens (decode), for the requests that finished recently. Gaps mean no requests. No data means Prometheus cannot scrape vLLM at 127.0.0.1:8002, for example because it is not running or, on macOS, vLLM Metal does not report this metric.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 17,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(vllm:request_prefill_time_seconds_sum[$__rate_interval])) / sum(rate(vllm:request_prefill_time_seconds_count[$__rate_interval]))",
+          "legendFormat": "Prefill",
+          "range": true,
+          "refId": "A",
+          "interval": "2s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(vllm:request_decode_time_seconds_sum[$__rate_interval])) / sum(rate(vllm:request_decode_time_seconds_count[$__rate_interval]))",
+          "legendFormat": "Decode",
+          "range": true,
+          "refId": "B",
+          "interval": "2s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisSoftMin": 0
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "2s"
+    },
+    {
+      "type": "row",
+      "id": 8,
+      "title": "GPU",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 25,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "timeseries",
+      "id": 9,
+      "title": "GPU utilization",
+      "description": "Share of time each GPU was busy. AMD GPUs (node_exporter drm collector) are labeled by card; use the GPU selector above to hide others, such as an integrated GPU. NVIDIA GPUs (DCGM exporter) are labeled by index. Each point is the highest 2-second sample since the previous point, so short bursts stay visible when zoomed out. No data means no GPU exporter runs; Apple Silicon GPUs are not monitored. The AMD exporter may report 0 when the driver file is unreadable; see docs/grafana.md.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 26,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max_over_time(node_drm_gpu_busy_percent{card=~\"$card\"}[$__interval])",
+          "legendFormat": "AMD {{card}}",
+          "range": true,
+          "refId": "A",
+          "interval": "2s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max_over_time(DCGM_FI_DEV_GPU_UTIL[$__interval])",
+          "legendFormat": "NVIDIA GPU {{gpu}}",
+          "range": true,
+          "refId": "B",
+          "interval": "2s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisSoftMin": 0
+          },
+          "max": 100
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "2s"
+    },
+    {
+      "type": "timeseries",
+      "id": 10,
+      "title": "VRAM used",
+      "description": "GPU memory used, with each GPU's total as a dashed line; the total also tells GPUs apart. vLLM reserves its share at startup, so use barely changes with load; see KV cache usage instead. No data means no GPU exporter runs.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 26,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "node_drm_memory_vram_used_bytes{card=~\"$card\"}",
+          "legendFormat": "AMD {{card}} used",
+          "range": true,
+          "refId": "A",
+          "interval": "2s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "node_drm_memory_vram_size_bytes{card=~\"$card\"}",
+          "legendFormat": "AMD {{card}} total",
+          "range": true,
+          "refId": "B",
+          "interval": "2s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "DCGM_FI_DEV_FB_USED * 1048576",
+          "legendFormat": "NVIDIA GPU {{gpu}} used",
+          "range": true,
+          "refId": "C",
+          "interval": "2s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "(DCGM_FI_DEV_FB_USED + DCGM_FI_DEV_FB_FREE) * 1048576",
+          "legendFormat": "NVIDIA GPU {{gpu}} total",
+          "range": true,
+          "refId": "D",
+          "interval": "2s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisSoftMin": 0
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".* total$"
+            },
+            "properties": [
+              {
+                "id": "custom.fillOpacity",
+                "value": 0
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    10,
+                    10
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "2s"
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "card",
+        "label": "AMD GPU",
+        "description": "AMD GPUs to show, by DRM card. Every amdgpu device appears, including an integrated GPU; the card numbers depend on the machine.",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "qryType": 1,
+          "query": "label_values(node_drm_gpu_busy_percent, card)",
+          "refId": "card"
+        },
+        "definition": "label_values(node_drm_gpu_busy_percent, card)",
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".+",
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "options": [],
+        "hide": 0
+      }
+    ]
+  },
+  "annotations": {
+    "list": []
+  },
+  "links": [
+    {
+      "type": "dashboards",
+      "tags": [
+        "ati"
+      ],
+      "asDropdown": false,
+      "title": "ATI dashboards",
+      "includeVars": false,
+      "keepTime": true
+    }
+  ],
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  }
+}

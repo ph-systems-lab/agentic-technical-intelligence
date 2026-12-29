@@ -1,0 +1,2873 @@
+{
+  "integrations": [
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-sales",
+      "name": "Salesforce opportunities",
+      "provider": "salesforce",
+      "status": "active",
+      "created_ago": {
+        "days": 300
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-orders",
+      "name": "Order feed",
+      "provider": "sftp",
+      "status": "active",
+      "created_ago": {
+        "days": 250
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-orders",
+      "name": "Daily orders export",
+      "provider": "sftp",
+      "status": "active",
+      "created_ago": {
+        "days": 290
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-crm",
+      "name": "Customer accounts",
+      "provider": "salesforce",
+      "status": "active",
+      "created_ago": {
+        "days": 220
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-marketing",
+      "name": "Marketing attribution",
+      "provider": "hubspot",
+      "status": "paused",
+      "created_ago": {
+        "days": 160
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-tracking",
+      "name": "Shipment tracking feed",
+      "provider": "sftp",
+      "status": "active",
+      "created_ago": {
+        "days": 380
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-billing",
+      "name": "Invoice connector",
+      "provider": "salesforce",
+      "status": "active",
+      "created_ago": {
+        "days": 260
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-inventory",
+      "name": "Inventory feed",
+      "provider": "sftp",
+      "status": "active",
+      "created_ago": {
+        "days": 210
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-crm",
+      "name": "CRM sync",
+      "provider": "salesforce",
+      "status": "active",
+      "created_ago": {
+        "days": 170
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-campaign",
+      "name": "Campaign analytics",
+      "provider": "hubspot",
+      "status": "active",
+      "created_ago": {
+        "days": 250
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-events",
+      "name": "Event stream export",
+      "provider": "sftp",
+      "status": "active",
+      "created_ago": {
+        "days": 210
+      }
+    },
+    {
+      "customer_reference": "CUST-2006",
+      "slug": "hl-deliveries",
+      "name": "Delivery manifest",
+      "provider": "sftp",
+      "status": "active",
+      "created_ago": {
+        "days": 260
+      }
+    },
+    {
+      "customer_reference": "CUST-2007",
+      "slug": "ap-recon",
+      "name": "Reconciliation export",
+      "provider": "salesforce",
+      "status": "active",
+      "created_ago": {
+        "days": 240
+      }
+    },
+    {
+      "customer_reference": "CUST-2008",
+      "slug": "pb-claims",
+      "name": "Claims extracts",
+      "provider": "sftp",
+      "status": "active",
+      "created_ago": {
+        "days": 220
+      }
+    },
+    {
+      "customer_reference": "CUST-2009",
+      "slug": "jm-catalog",
+      "name": "Product catalog import",
+      "provider": "sftp",
+      "status": "active",
+      "created_ago": {
+        "days": 280
+      }
+    },
+    {
+      "customer_reference": "CUST-2009",
+      "slug": "jm-sellers",
+      "name": "Seller directory",
+      "provider": "salesforce",
+      "status": "active",
+      "created_ago": {
+        "days": 240
+      }
+    },
+    {
+      "customer_reference": "CUST-2010",
+      "slug": "bm-erp",
+      "name": "ERP nightly inventory",
+      "provider": "sftp",
+      "status": "active",
+      "created_ago": {
+        "days": 330
+      }
+    },
+    {
+      "customer_reference": "CUST-2010",
+      "slug": "bm-quality",
+      "name": "Quality inspection feed",
+      "provider": "salesforce",
+      "status": "active",
+      "created_ago": {
+        "days": 240
+      }
+    },
+    {
+      "customer_reference": "CUST-2011",
+      "slug": "vr-metrics",
+      "name": "Metrics extract",
+      "provider": "sftp",
+      "status": "active",
+      "created_ago": {
+        "days": 200
+      }
+    }
+  ],
+  "import_jobs": [
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-sales-ok-240d",
+      "integration_slug": "ns-sales",
+      "source": "opportunities.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 240
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 1800,
+        "imported": 1800,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-sales-ok-120d",
+      "integration_slug": "ns-sales",
+      "source": "opportunities.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 120
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 1837,
+        "imported": 1837,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-sales-ok-60d",
+      "integration_slug": "ns-sales",
+      "source": "opportunities.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 60
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 1874,
+        "imported": 1874,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-sales-ok-30d",
+      "integration_slug": "ns-sales",
+      "source": "opportunities.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 30
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 1911,
+        "imported": 1911,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-sales-ok-14d",
+      "integration_slug": "ns-sales",
+      "source": "opportunities.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 14
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 1948,
+        "imported": 1948,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-sales-ok-8d",
+      "integration_slug": "ns-sales",
+      "source": "opportunities.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 8
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 1985,
+        "imported": 1985,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-orders-ok-210d",
+      "integration_slug": "ns-orders",
+      "source": "orders.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 210
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 13000,
+        "imported": 13000,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-orders-ok-120d",
+      "integration_slug": "ns-orders",
+      "source": "orders.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 120
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 13037,
+        "imported": 13037,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-orders-ok-60d",
+      "integration_slug": "ns-orders",
+      "source": "orders.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 60
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 13074,
+        "imported": 13074,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-orders-ok-30d",
+      "integration_slug": "ns-orders",
+      "source": "orders.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 30
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 13111,
+        "imported": 13111,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-orders-ok-14d",
+      "integration_slug": "ns-orders",
+      "source": "orders.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 14
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 13148,
+        "imported": 13148,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-orders-ok-8d",
+      "integration_slug": "ns-orders",
+      "source": "orders.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 8
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 13185,
+        "imported": 13185,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-orders-ok-240d",
+      "integration_slug": "lf-orders",
+      "source": "orders_daily.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 240
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 44000,
+        "imported": 44000,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-orders-ok-120d",
+      "integration_slug": "lf-orders",
+      "source": "orders_daily.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 120
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 44037,
+        "imported": 44037,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-orders-ok-60d",
+      "integration_slug": "lf-orders",
+      "source": "orders_daily.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 60
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 44074,
+        "imported": 44074,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-orders-ok-30d",
+      "integration_slug": "lf-orders",
+      "source": "orders_daily.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 30
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 44111,
+        "imported": 44111,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-orders-ok-14d",
+      "integration_slug": "lf-orders",
+      "source": "orders_daily.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 14
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 44148,
+        "imported": 44148,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-orders-ok-8d",
+      "integration_slug": "lf-orders",
+      "source": "orders_daily.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 8
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 44185,
+        "imported": 44185,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-crm-ok-190d",
+      "integration_slug": "lf-crm",
+      "source": "accounts.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 190
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 4000,
+        "imported": 4000,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-crm-ok-120d",
+      "integration_slug": "lf-crm",
+      "source": "accounts.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 120
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 4037,
+        "imported": 4037,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-crm-ok-60d",
+      "integration_slug": "lf-crm",
+      "source": "accounts.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 60
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 4074,
+        "imported": 4074,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-crm-ok-30d",
+      "integration_slug": "lf-crm",
+      "source": "accounts.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 30
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 4111,
+        "imported": 4111,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-crm-ok-14d",
+      "integration_slug": "lf-crm",
+      "source": "accounts.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 14
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 4148,
+        "imported": 4148,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-crm-ok-8d",
+      "integration_slug": "lf-crm",
+      "source": "accounts.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 8
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 4185,
+        "imported": 4185,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-tracking-ok-310d",
+      "integration_slug": "mf-tracking",
+      "source": "shipments.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 310
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 26000,
+        "imported": 26000,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-tracking-ok-120d",
+      "integration_slug": "mf-tracking",
+      "source": "shipments.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 120
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 26037,
+        "imported": 26037,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-tracking-ok-60d",
+      "integration_slug": "mf-tracking",
+      "source": "shipments.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 60
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 26074,
+        "imported": 26074,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-tracking-ok-30d",
+      "integration_slug": "mf-tracking",
+      "source": "shipments.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 30
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 26111,
+        "imported": 26111,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-tracking-ok-14d",
+      "integration_slug": "mf-tracking",
+      "source": "shipments.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 14
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 26148,
+        "imported": 26148,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-tracking-ok-8d",
+      "integration_slug": "mf-tracking",
+      "source": "shipments.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 8
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 26185,
+        "imported": 26185,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-billing-ok-230d",
+      "integration_slug": "mf-billing",
+      "source": "invoices.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 230
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 7000,
+        "imported": 7000,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-billing-ok-120d",
+      "integration_slug": "mf-billing",
+      "source": "invoices.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 120
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 7037,
+        "imported": 7037,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-billing-ok-60d",
+      "integration_slug": "mf-billing",
+      "source": "invoices.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 60
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 7074,
+        "imported": 7074,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-billing-ok-30d",
+      "integration_slug": "mf-billing",
+      "source": "invoices.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 30
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 7111,
+        "imported": 7111,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-billing-ok-14d",
+      "integration_slug": "mf-billing",
+      "source": "invoices.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 14
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 7148,
+        "imported": 7148,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-billing-ok-8d",
+      "integration_slug": "mf-billing",
+      "source": "invoices.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 8
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 7185,
+        "imported": 7185,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-inventory-ok-175d",
+      "integration_slug": "rv-inventory",
+      "source": "inventory.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 175
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 11000,
+        "imported": 11000,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-inventory-ok-120d",
+      "integration_slug": "rv-inventory",
+      "source": "inventory.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 120
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 11037,
+        "imported": 11037,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-inventory-ok-60d",
+      "integration_slug": "rv-inventory",
+      "source": "inventory.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 60
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 11074,
+        "imported": 11074,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-inventory-ok-30d",
+      "integration_slug": "rv-inventory",
+      "source": "inventory.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 30
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 11111,
+        "imported": 11111,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-inventory-ok-14d",
+      "integration_slug": "rv-inventory",
+      "source": "inventory.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 14
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 11148,
+        "imported": 11148,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-inventory-ok-8d",
+      "integration_slug": "rv-inventory",
+      "source": "inventory.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 8
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 11185,
+        "imported": 11185,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-crm-ok-145d",
+      "integration_slug": "rv-crm",
+      "source": "accounts.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 145
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 2500,
+        "imported": 2500,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-crm-ok-120d",
+      "integration_slug": "rv-crm",
+      "source": "accounts.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 120
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 2537,
+        "imported": 2537,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-crm-ok-60d",
+      "integration_slug": "rv-crm",
+      "source": "accounts.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 60
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 2574,
+        "imported": 2574,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-crm-ok-30d",
+      "integration_slug": "rv-crm",
+      "source": "accounts.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 30
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 2611,
+        "imported": 2611,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-crm-ok-14d",
+      "integration_slug": "rv-crm",
+      "source": "accounts.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 14
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 2648,
+        "imported": 2648,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-crm-ok-8d",
+      "integration_slug": "rv-crm",
+      "source": "accounts.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 8
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 2685,
+        "imported": 2685,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-campaign-ok-220d",
+      "integration_slug": "sm-campaign",
+      "source": "campaigns.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 220
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 9500,
+        "imported": 9500,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-campaign-ok-120d",
+      "integration_slug": "sm-campaign",
+      "source": "campaigns.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 120
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 9537,
+        "imported": 9537,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-campaign-ok-60d",
+      "integration_slug": "sm-campaign",
+      "source": "campaigns.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 60
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 9574,
+        "imported": 9574,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-campaign-ok-30d",
+      "integration_slug": "sm-campaign",
+      "source": "campaigns.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 30
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 9611,
+        "imported": 9611,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-campaign-ok-14d",
+      "integration_slug": "sm-campaign",
+      "source": "campaigns.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 14
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 9648,
+        "imported": 9648,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-campaign-ok-8d",
+      "integration_slug": "sm-campaign",
+      "source": "campaigns.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 8
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 9685,
+        "imported": 9685,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-events-ok-190d",
+      "integration_slug": "sm-events",
+      "source": "events.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 190
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 24000,
+        "imported": 24000,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-events-ok-120d",
+      "integration_slug": "sm-events",
+      "source": "events.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 120
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 24037,
+        "imported": 24037,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-events-ok-60d",
+      "integration_slug": "sm-events",
+      "source": "events.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 60
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 24074,
+        "imported": 24074,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-events-ok-30d",
+      "integration_slug": "sm-events",
+      "source": "events.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 30
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 24111,
+        "imported": 24111,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-events-ok-14d",
+      "integration_slug": "sm-events",
+      "source": "events.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 14
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 24148,
+        "imported": 24148,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-events-ok-8d",
+      "integration_slug": "sm-events",
+      "source": "events.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 8
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 24185,
+        "imported": 24185,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-sales-ok-6d",
+      "integration_slug": "ns-sales",
+      "source": "opportunities.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 6
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 1856,
+        "imported": 1856,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-orders-ok-6d",
+      "integration_slug": "ns-orders",
+      "source": "orders.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 6
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 13206,
+        "imported": 13206,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-sales-ok-4d",
+      "integration_slug": "ns-sales",
+      "source": "opportunities.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 4
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 1854,
+        "imported": 1854,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-orders-ok-4d",
+      "integration_slug": "ns-orders",
+      "source": "orders.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 4
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 13204,
+        "imported": 13204,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-sales-ok-2d",
+      "integration_slug": "ns-sales",
+      "source": "opportunities.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 2
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 1852,
+        "imported": 1852,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-orders-ok-2d",
+      "integration_slug": "ns-orders",
+      "source": "orders.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 2
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 13202,
+        "imported": 13202,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-sales-ok-1d",
+      "integration_slug": "ns-sales",
+      "source": "opportunities.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 1
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 1851,
+        "imported": 1851,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-orders-ok-1d",
+      "integration_slug": "ns-orders",
+      "source": "orders.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 1
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 13201,
+        "imported": 13201,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-orders-ok-6d",
+      "integration_slug": "lf-orders",
+      "source": "orders_daily.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 6
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 46886,
+        "imported": 46886,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-orders-ok-4d",
+      "integration_slug": "lf-orders",
+      "source": "orders_daily.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 4
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 46824,
+        "imported": 46824,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-orders-schema-2d",
+      "integration_slug": "lf-orders",
+      "source": "orders_daily.csv",
+      "status": "failed",
+      "created_ago": {
+        "days": 2
+      },
+      "duration": {
+        "seconds": 12
+      },
+      "failure_reason": "schema_mismatch",
+      "error_summary": "Required column 'order_date' is missing; found 'orderDate'."
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-orders-schema-1d",
+      "integration_slug": "lf-orders",
+      "source": "orders_daily.csv",
+      "status": "failed",
+      "created_ago": {
+        "days": 1
+      },
+      "duration": {
+        "seconds": 11
+      },
+      "failure_reason": "schema_mismatch",
+      "error_summary": "Required column 'order_date' is missing; found 'orderDate'."
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-orders-schema-3h",
+      "integration_slug": "lf-orders",
+      "source": "orders_daily.csv",
+      "status": "failed",
+      "created_ago": {
+        "hours": 3
+      },
+      "duration": {
+        "seconds": 13
+      },
+      "failure_reason": "schema_mismatch",
+      "error_summary": "Required column 'order_date' is missing; found 'orderDate'."
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-crm-ok-5d",
+      "integration_slug": "lf-crm",
+      "source": "accounts.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 5
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 4205,
+        "imported": 4205,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-crm-ok-2d",
+      "integration_slug": "lf-crm",
+      "source": "accounts.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 2
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 4202,
+        "imported": 4202,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-orders-transient-old",
+      "integration_slug": "lf-orders",
+      "source": "orders_daily.csv",
+      "status": "failed",
+      "created_ago": {
+        "days": 42
+      },
+      "duration": {
+        "minutes": 3
+      },
+      "failure_reason": "source_unavailable",
+      "error_summary": "The source server did not respond during the scheduled import."
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-marketing-old-partial",
+      "integration_slug": "lf-marketing",
+      "source": "campaigns.csv",
+      "status": "partially_succeeded",
+      "created_ago": {
+        "days": 75
+      },
+      "duration": {
+        "minutes": 1
+      },
+      "rows": {
+        "total": 1200,
+        "imported": 1184,
+        "rejected": 16
+      },
+      "failure_reason": "validation_errors",
+      "error_summary": "16 records had an invalid campaign date."
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-tracking-ok-5d",
+      "integration_slug": "mf-tracking",
+      "source": "shipments.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 5
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 28005,
+        "imported": 28005,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-tracking-ok-2d",
+      "integration_slug": "mf-tracking",
+      "source": "shipments.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 2
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 28002,
+        "imported": 28002,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-billing-ok-5d",
+      "integration_slug": "mf-billing",
+      "source": "invoices.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 5
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 7205,
+        "imported": 7205,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-billing-ok-2d",
+      "integration_slug": "mf-billing",
+      "source": "invoices.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 2
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 7202,
+        "imported": 7202,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-inventory-ok-5d",
+      "integration_slug": "rv-inventory",
+      "source": "inventory.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 5
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 11505,
+        "imported": 11505,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-inventory-ok-2d",
+      "integration_slug": "rv-inventory",
+      "source": "inventory.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 2
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 11502,
+        "imported": 11502,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-crm-ok-5d",
+      "integration_slug": "rv-crm",
+      "source": "accounts.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 5
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 2805,
+        "imported": 2805,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-crm-ok-2d",
+      "integration_slug": "rv-crm",
+      "source": "accounts.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 2
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 2802,
+        "imported": 2802,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-campaign-ok-5d",
+      "integration_slug": "sm-campaign",
+      "source": "campaigns.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 5
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 9705,
+        "imported": 9705,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-campaign-ok-2d",
+      "integration_slug": "sm-campaign",
+      "source": "campaigns.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 2
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 9702,
+        "imported": 9702,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-events-ok-5d",
+      "integration_slug": "sm-events",
+      "source": "events.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 5
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 25105,
+        "imported": 25105,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-events-ok-2d",
+      "integration_slug": "sm-events",
+      "source": "events.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 2
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 25102,
+        "imported": 25102,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-tracking-timeout-old",
+      "integration_slug": "mf-tracking",
+      "source": "shipments.csv",
+      "status": "failed",
+      "created_ago": {
+        "days": 48
+      },
+      "duration": {
+        "minutes": 30
+      },
+      "failure_reason": "timeout",
+      "error_summary": "The upstream shipment feed exceeded the import timeout."
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-inventory-bad-rows",
+      "integration_slug": "rv-inventory",
+      "source": "inventory.csv",
+      "status": "partially_succeeded",
+      "created_ago": {
+        "days": 3
+      },
+      "duration": {
+        "minutes": 9
+      },
+      "rows": {
+        "total": 12000,
+        "imported": 11982,
+        "rejected": 18
+      },
+      "failure_reason": "validation_errors",
+      "error_summary": "18 rows were rejected because quantity was not a valid integer."
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-crm-invalid-file-old",
+      "integration_slug": "rv-crm",
+      "source": "accounts.xlsx",
+      "status": "failed",
+      "created_ago": {
+        "days": 100
+      },
+      "duration": {
+        "seconds": 4
+      },
+      "failure_reason": "invalid_file",
+      "error_summary": "The file format was not supported for this import."
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-campaign-auth-old",
+      "integration_slug": "sm-campaign",
+      "source": "campaigns.csv",
+      "status": "failed",
+      "created_ago": {
+        "days": 55
+      },
+      "duration": {
+        "seconds": 6
+      },
+      "failure_reason": "source_authentication_failed",
+      "error_summary": "The external source rejected the integration authorization."
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-events-partial-recent",
+      "integration_slug": "sm-events",
+      "source": "events.csv",
+      "status": "partially_succeeded",
+      "created_ago": {
+        "days": 4
+      },
+      "duration": {
+        "minutes": 9
+      },
+      "rows": {
+        "total": 26000,
+        "imported": 25988,
+        "rejected": 12
+      },
+      "failure_reason": "validation_errors",
+      "error_summary": "12 rows contained invalid event timestamps."
+    },
+    {
+      "customer_reference": "CUST-2006",
+      "slug": "hl-deliveries-ok-160d",
+      "integration_slug": "hl-deliveries",
+      "source": "deliveries.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 160
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 900,
+        "imported": 900,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2006",
+      "slug": "hl-deliveries-ok-90d",
+      "integration_slug": "hl-deliveries",
+      "source": "deliveries.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 90
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 937,
+        "imported": 937,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2006",
+      "slug": "hl-deliveries-ok-35d",
+      "integration_slug": "hl-deliveries",
+      "source": "deliveries.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 35
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 974,
+        "imported": 974,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2006",
+      "slug": "hl-deliveries-ok-14d",
+      "integration_slug": "hl-deliveries",
+      "source": "deliveries.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 14
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1011,
+        "imported": 1011,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2006",
+      "slug": "hl-deliveries-ok-8d",
+      "integration_slug": "hl-deliveries",
+      "source": "deliveries.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 8
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1048,
+        "imported": 1048,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2007",
+      "slug": "ap-recon-ok-160d",
+      "integration_slug": "ap-recon",
+      "source": "reconciliation.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 160
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 900,
+        "imported": 900,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2007",
+      "slug": "ap-recon-ok-90d",
+      "integration_slug": "ap-recon",
+      "source": "reconciliation.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 90
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 937,
+        "imported": 937,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2007",
+      "slug": "ap-recon-ok-35d",
+      "integration_slug": "ap-recon",
+      "source": "reconciliation.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 35
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 974,
+        "imported": 974,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2007",
+      "slug": "ap-recon-ok-14d",
+      "integration_slug": "ap-recon",
+      "source": "reconciliation.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 14
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1011,
+        "imported": 1011,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2007",
+      "slug": "ap-recon-ok-8d",
+      "integration_slug": "ap-recon",
+      "source": "reconciliation.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 8
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1048,
+        "imported": 1048,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2008",
+      "slug": "pb-claims-ok-160d",
+      "integration_slug": "pb-claims",
+      "source": "claims.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 160
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 900,
+        "imported": 900,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2008",
+      "slug": "pb-claims-ok-90d",
+      "integration_slug": "pb-claims",
+      "source": "claims.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 90
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 937,
+        "imported": 937,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2008",
+      "slug": "pb-claims-ok-35d",
+      "integration_slug": "pb-claims",
+      "source": "claims.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 35
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 974,
+        "imported": 974,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2008",
+      "slug": "pb-claims-ok-14d",
+      "integration_slug": "pb-claims",
+      "source": "claims.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 14
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1011,
+        "imported": 1011,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2008",
+      "slug": "pb-claims-ok-8d",
+      "integration_slug": "pb-claims",
+      "source": "claims.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 8
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1048,
+        "imported": 1048,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2009",
+      "slug": "jm-catalog-ok-160d",
+      "integration_slug": "jm-catalog",
+      "source": "products.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 160
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 900,
+        "imported": 900,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2009",
+      "slug": "jm-catalog-ok-90d",
+      "integration_slug": "jm-catalog",
+      "source": "products.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 90
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 937,
+        "imported": 937,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2009",
+      "slug": "jm-catalog-ok-35d",
+      "integration_slug": "jm-catalog",
+      "source": "products.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 35
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 974,
+        "imported": 974,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2009",
+      "slug": "jm-catalog-ok-14d",
+      "integration_slug": "jm-catalog",
+      "source": "products.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 14
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1011,
+        "imported": 1011,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2009",
+      "slug": "jm-catalog-ok-8d",
+      "integration_slug": "jm-catalog",
+      "source": "products.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 8
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1048,
+        "imported": 1048,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2009",
+      "slug": "jm-sellers-ok-160d",
+      "integration_slug": "jm-sellers",
+      "source": "sellers.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 160
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 900,
+        "imported": 900,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2009",
+      "slug": "jm-sellers-ok-90d",
+      "integration_slug": "jm-sellers",
+      "source": "sellers.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 90
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 937,
+        "imported": 937,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2009",
+      "slug": "jm-sellers-ok-35d",
+      "integration_slug": "jm-sellers",
+      "source": "sellers.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 35
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 974,
+        "imported": 974,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2009",
+      "slug": "jm-sellers-ok-14d",
+      "integration_slug": "jm-sellers",
+      "source": "sellers.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 14
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1011,
+        "imported": 1011,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2009",
+      "slug": "jm-sellers-ok-8d",
+      "integration_slug": "jm-sellers",
+      "source": "sellers.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 8
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1048,
+        "imported": 1048,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2009",
+      "slug": "jm-catalog-partial-1",
+      "integration_slug": "jm-catalog",
+      "source": "products.csv",
+      "status": "partially_succeeded",
+      "created_ago": {
+        "days": 2
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1200,
+        "imported": 1153,
+        "rejected": 47
+      },
+      "failure_reason": "validation_errors",
+      "error_summary": "Some product rows rejected: missing sku or negative unit_price; accepted rows were imported."
+    },
+    {
+      "customer_reference": "CUST-2009",
+      "slug": "jm-catalog-partial-2",
+      "integration_slug": "jm-catalog",
+      "source": "products.csv",
+      "status": "partially_succeeded",
+      "created_ago": {
+        "days": 1
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1220,
+        "imported": 1167,
+        "rejected": 53
+      },
+      "failure_reason": "validation_errors",
+      "error_summary": "Some product rows rejected: missing sku or negative unit_price; accepted rows were imported."
+    },
+    {
+      "customer_reference": "CUST-2009",
+      "slug": "jm-catalog-partial-3",
+      "integration_slug": "jm-catalog",
+      "source": "products.csv",
+      "status": "partially_succeeded",
+      "created_ago": {
+        "hours": 4
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1180,
+        "imported": 1139,
+        "rejected": 41
+      },
+      "failure_reason": "validation_errors",
+      "error_summary": "Some product rows rejected: missing sku or negative unit_price; accepted rows were imported."
+    },
+    {
+      "customer_reference": "CUST-2010",
+      "slug": "bm-erp-ok-160d",
+      "integration_slug": "bm-erp",
+      "source": "inventory.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 160
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 900,
+        "imported": 900,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2010",
+      "slug": "bm-erp-ok-90d",
+      "integration_slug": "bm-erp",
+      "source": "inventory.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 90
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 937,
+        "imported": 937,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2010",
+      "slug": "bm-erp-ok-35d",
+      "integration_slug": "bm-erp",
+      "source": "inventory.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 35
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 974,
+        "imported": 974,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2010",
+      "slug": "bm-erp-ok-14d",
+      "integration_slug": "bm-erp",
+      "source": "inventory.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 14
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1011,
+        "imported": 1011,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2010",
+      "slug": "bm-erp-ok-8d",
+      "integration_slug": "bm-erp",
+      "source": "inventory.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 8
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1048,
+        "imported": 1048,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2010",
+      "slug": "bm-quality-ok-160d",
+      "integration_slug": "bm-quality",
+      "source": "quality.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 160
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 900,
+        "imported": 900,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2010",
+      "slug": "bm-quality-ok-90d",
+      "integration_slug": "bm-quality",
+      "source": "quality.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 90
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 937,
+        "imported": 937,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2010",
+      "slug": "bm-quality-ok-35d",
+      "integration_slug": "bm-quality",
+      "source": "quality.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 35
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 974,
+        "imported": 974,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2010",
+      "slug": "bm-quality-ok-14d",
+      "integration_slug": "bm-quality",
+      "source": "quality.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 14
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1011,
+        "imported": 1011,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2010",
+      "slug": "bm-quality-ok-8d",
+      "integration_slug": "bm-quality",
+      "source": "quality.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 8
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1048,
+        "imported": 1048,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2010",
+      "slug": "bm-erp-timeout-1",
+      "integration_slug": "bm-erp",
+      "source": "inventory.csv",
+      "status": "failed",
+      "created_ago": {
+        "days": 3
+      },
+      "duration": {
+        "seconds": 122
+      },
+      "failure_reason": "timeout",
+      "error_summary": "Timed out waiting for source response after 120 seconds."
+    },
+    {
+      "customer_reference": "CUST-2010",
+      "slug": "bm-erp-unavailable-1",
+      "integration_slug": "bm-erp",
+      "source": "inventory.csv",
+      "status": "failed",
+      "created_ago": {
+        "days": 2
+      },
+      "duration": {
+        "seconds": 4
+      },
+      "failure_reason": "source_unavailable",
+      "error_summary": "Source server returned HTTP 503 during fetch."
+    },
+    {
+      "customer_reference": "CUST-2010",
+      "slug": "bm-erp-timeout-2",
+      "integration_slug": "bm-erp",
+      "source": "inventory.csv",
+      "status": "failed",
+      "created_ago": {
+        "hours": 15
+      },
+      "duration": {
+        "seconds": 122
+      },
+      "failure_reason": "timeout",
+      "error_summary": "Timed out waiting for source response after 120 seconds."
+    },
+    {
+      "customer_reference": "CUST-2011",
+      "slug": "vr-metrics-ok-160d",
+      "integration_slug": "vr-metrics",
+      "source": "metrics.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 160
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 900,
+        "imported": 900,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2011",
+      "slug": "vr-metrics-ok-90d",
+      "integration_slug": "vr-metrics",
+      "source": "metrics.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 90
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 937,
+        "imported": 937,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2011",
+      "slug": "vr-metrics-ok-35d",
+      "integration_slug": "vr-metrics",
+      "source": "metrics.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 35
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 974,
+        "imported": 974,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2011",
+      "slug": "vr-metrics-ok-14d",
+      "integration_slug": "vr-metrics",
+      "source": "metrics.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 14
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1011,
+        "imported": 1011,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2011",
+      "slug": "vr-metrics-ok-8d",
+      "integration_slug": "vr-metrics",
+      "source": "metrics.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 8
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1048,
+        "imported": 1048,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-events-transient-42h",
+      "integration_slug": "sm-events",
+      "source": "events.csv",
+      "status": "failed",
+      "created_ago": {
+        "days": 1,
+        "hours": 18
+      },
+      "duration": {
+        "seconds": 4
+      },
+      "failure_reason": "source_unavailable",
+      "error_summary": "Remote export server returned HTTP 503."
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-events-recovered-1d",
+      "integration_slug": "sm-events",
+      "source": "events.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 1
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 25110,
+        "imported": 25110,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-events-transient-9h",
+      "integration_slug": "sm-events",
+      "source": "events.csv",
+      "status": "failed",
+      "created_ago": {
+        "hours": 9
+      },
+      "duration": {
+        "minutes": 10
+      },
+      "failure_reason": "timeout",
+      "error_summary": "Timed out waiting for event export endpoint."
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-events-recovered-2h",
+      "integration_slug": "sm-events",
+      "source": "events.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "hours": 2
+      },
+      "duration": {
+        "minutes": 8
+      },
+      "rows": {
+        "total": 25118,
+        "imported": 25118,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2006",
+      "slug": "hl-deliveries-ok-2d",
+      "integration_slug": "hl-deliveries",
+      "source": "deliveries.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 2
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1085,
+        "imported": 1085,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2007",
+      "slug": "ap-recon-ok-2d",
+      "integration_slug": "ap-recon",
+      "source": "reconciliation.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 2
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1085,
+        "imported": 1085,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2008",
+      "slug": "pb-claims-ok-2d",
+      "integration_slug": "pb-claims",
+      "source": "claims.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 2
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1085,
+        "imported": 1085,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2009",
+      "slug": "jm-sellers-ok-2d",
+      "integration_slug": "jm-sellers",
+      "source": "sellers.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 2
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1085,
+        "imported": 1085,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2010",
+      "slug": "bm-quality-ok-2d",
+      "integration_slug": "bm-quality",
+      "source": "quality.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 2
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1085,
+        "imported": 1085,
+        "rejected": 0
+      }
+    },
+    {
+      "customer_reference": "CUST-2011",
+      "slug": "vr-metrics-ok-2d",
+      "integration_slug": "vr-metrics",
+      "source": "metrics.csv",
+      "status": "succeeded",
+      "created_ago": {
+        "days": 2
+      },
+      "duration": {
+        "minutes": 5
+      },
+      "rows": {
+        "total": 1085,
+        "imported": 1085,
+        "rejected": 0
+      }
+    }
+  ]
+}

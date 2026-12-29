@@ -1,0 +1,45 @@
+# Prometheus scrape configuration for scripts/run_local_mac.sh, which selects it through
+# PROMETHEUS_CONFIG in compose.yaml. It matches prometheus.yml except as noted below; keep the two
+# in sync (tests/test_monitoring_compose.py checks it).
+#
+# On macOS, Docker runs containers in a Linux VM (Colima or Docker Desktop), so host networking
+# shares the VM's loopback address, not the Mac's: 127.0.0.1 reaches Prometheus itself but not the
+# API, workers, or vLLM Metal, which run directly on the Mac. host.docker.internal reaches the
+# Mac's loopback address from the VM, so those processes keep listening on 127.0.0.1 only.
+#
+# There is no gpu job: the GPU exporters run on Linux only, and Apple Silicon GPU metrics are not
+# collected.
+#
+# Metric labels must never contain customer IDs, investigation IDs, prompts, credentials, or other
+# sensitive or high-cardinality values.
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["127.0.0.1:9090"]
+
+  # vLLM Metal started by scripts/run_local_mac.sh, on the port of INFERENCE_BASE_URL in .env;
+  # change this target if that is not 8002. It is down while vLLM Metal is not running.
+  - job_name: inference
+    scrape_interval: 2s
+    scrape_timeout: 2s
+    static_configs:
+      - targets: ["host.docker.internal:8002"]
+
+  - job_name: api
+    static_configs:
+      - targets: ["host.docker.internal:8000"]
+
+  # Investigation workers, each on its own WORKER_METRICS_PORT; the launchers give worker n port
+  # 9100 + n. The targets come from workers.json in the directory that compose.yaml mounts:
+  # scripts/run_local_mac.sh writes one target per worker from NUM_WORKERS, at
+  # host.docker.internal like the targets above, to monitoring/prometheus/generated/. Prometheus
+  # reads the file again when it changes, and at least every 30 seconds, without a restart.
+  - job_name: worker
+    file_sd_configs:
+      - files: ["/etc/prometheus/targets/workers.json"]
+        refresh_interval: 30s

@@ -1,0 +1,653 @@
+{
+  "api_keys": [
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-export-prod",
+      "name": "Warehouse export production",
+      "environment": "live",
+      "scopes": [
+        "exports:write",
+        "reports:read"
+      ],
+      "created_ago": {
+        "days": 280
+      },
+      "last_used_ago": {
+        "days": 4
+      },
+      "revoked_ago": {
+        "days": 3,
+        "hours": 12
+      },
+      "expires_ago": null
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-reporting",
+      "name": "Reporting read service",
+      "environment": "live",
+      "scopes": [
+        "reports:read"
+      ],
+      "created_ago": {
+        "days": 220
+      },
+      "last_used_ago": {
+        "hours": 2
+      },
+      "revoked_ago": null,
+      "expires_ago": null
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-legacy-test",
+      "name": "Legacy staging connector",
+      "environment": "test",
+      "scopes": [
+        "reports:read"
+      ],
+      "created_ago": {
+        "days": 180
+      },
+      "last_used_ago": {
+        "days": 95
+      },
+      "revoked_ago": null,
+      "expires_ago": {
+        "days": 90
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-import-prod",
+      "name": "Orders import client",
+      "environment": "live",
+      "scopes": [
+        "imports:write"
+      ],
+      "created_ago": {
+        "days": 260
+      },
+      "last_used_ago": {
+        "hours": 5
+      },
+      "revoked_ago": null,
+      "expires_ago": null
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-analytics",
+      "name": "Analytics reports",
+      "environment": "live",
+      "scopes": [
+        "reports:read"
+      ],
+      "created_ago": {
+        "days": 300
+      },
+      "last_used_ago": {
+        "hours": 8
+      },
+      "revoked_ago": null,
+      "expires_ago": null
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-old-test",
+      "name": "Expired QA key",
+      "environment": "test",
+      "scopes": [
+        "reports:read"
+      ],
+      "created_ago": {
+        "days": 160
+      },
+      "last_used_ago": {
+        "days": 78
+      },
+      "revoked_ago": null,
+      "expires_ago": {
+        "days": 75
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-dashboard",
+      "name": "Dashboard gateway",
+      "environment": "live",
+      "scopes": [
+        "reports:read"
+      ],
+      "created_ago": {
+        "days": 300
+      },
+      "last_used_ago": {
+        "hours": 1
+      },
+      "revoked_ago": null,
+      "expires_ago": null
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-import",
+      "name": "Freight tracking import",
+      "environment": "live",
+      "scopes": [
+        "imports:write"
+      ],
+      "created_ago": {
+        "days": 350
+      },
+      "last_used_ago": {
+        "hours": 6
+      },
+      "revoked_ago": null,
+      "expires_ago": null
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-api",
+      "name": "Operations API",
+      "environment": "live",
+      "scopes": [
+        "reports:read"
+      ],
+      "created_ago": {
+        "days": 180
+      },
+      "last_used_ago": {
+        "hours": 3
+      },
+      "revoked_ago": null,
+      "expires_ago": null
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-export",
+      "name": "Warehouse export",
+      "environment": "live",
+      "scopes": [
+        "exports:write"
+      ],
+      "created_ago": {
+        "days": 155
+      },
+      "last_used_ago": {
+        "days": 1
+      },
+      "revoked_ago": null,
+      "expires_ago": null
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-old",
+      "name": "Retired development key",
+      "environment": "test",
+      "scopes": [
+        "reports:read"
+      ],
+      "created_ago": {
+        "days": 120
+      },
+      "last_used_ago": {
+        "days": 62
+      },
+      "revoked_ago": {
+        "days": 60
+      },
+      "expires_ago": null
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-api",
+      "name": "Content analytics API",
+      "environment": "live",
+      "scopes": [
+        "reports:read"
+      ],
+      "created_ago": {
+        "days": 260
+      },
+      "last_used_ago": {
+        "hours": 1
+      },
+      "revoked_ago": null,
+      "expires_ago": null
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-batch",
+      "name": "Campaign batch importer",
+      "environment": "live",
+      "scopes": [
+        "imports:write"
+      ],
+      "created_ago": {
+        "days": 210
+      },
+      "last_used_ago": {
+        "days": 2
+      },
+      "revoked_ago": null,
+      "expires_ago": null
+    },
+    {
+      "customer_reference": "CUST-2006",
+      "slug": "hl-reporting",
+      "name": "Dashboard reader",
+      "environment": "live",
+      "scopes": [
+        "reports:read"
+      ],
+      "created_ago": {
+        "days": 200
+      },
+      "last_used_ago": {
+        "hours": 1
+      },
+      "revoked_ago": null,
+      "expires_ago": null
+    },
+    {
+      "customer_reference": "CUST-2006",
+      "slug": "hl-export",
+      "name": "Export service",
+      "environment": "live",
+      "scopes": [
+        "exports:write",
+        "reports:read"
+      ],
+      "created_ago": {
+        "days": 160
+      },
+      "last_used_ago": {
+        "hours": 5
+      },
+      "revoked_ago": null,
+      "expires_ago": null
+    },
+    {
+      "customer_reference": "CUST-2007",
+      "slug": "ap-checkout",
+      "name": "Checkout API",
+      "environment": "live",
+      "scopes": [
+        "payments:read"
+      ],
+      "created_ago": {
+        "days": 220
+      },
+      "last_used_ago": {
+        "hours": 6
+      },
+      "revoked_ago": null,
+      "expires_ago": null
+    },
+    {
+      "customer_reference": "CUST-2007",
+      "slug": "ap-admin",
+      "name": "Operations API",
+      "environment": "live",
+      "scopes": [
+        "reports:read"
+      ],
+      "created_ago": {
+        "days": 140
+      },
+      "last_used_ago": {
+        "hours": 10
+      },
+      "revoked_ago": null,
+      "expires_ago": null
+    },
+    {
+      "customer_reference": "CUST-2008",
+      "slug": "pb-current",
+      "name": "Production API",
+      "environment": "live",
+      "scopes": [
+        "reports:read",
+        "exports:write"
+      ],
+      "created_ago": {
+        "days": 190
+      },
+      "last_used_ago": {
+        "hours": 3
+      },
+      "revoked_ago": null,
+      "expires_ago": null
+    },
+    {
+      "customer_reference": "CUST-2008",
+      "slug": "pb-retired",
+      "name": "Retired integration key",
+      "environment": "test",
+      "scopes": [
+        "exports:write"
+      ],
+      "created_ago": {
+        "days": 260
+      },
+      "last_used_ago": {
+        "days": 66
+      },
+      "revoked_ago": {
+        "days": 65
+      },
+      "expires_ago": null
+    },
+    {
+      "customer_reference": "CUST-2011",
+      "slug": "vr-api",
+      "name": "Read-only API",
+      "environment": "live",
+      "scopes": [
+        "reports:read"
+      ],
+      "created_ago": {
+        "days": 180
+      },
+      "last_used_ago": {
+        "hours": 4
+      },
+      "revoked_ago": null,
+      "expires_ago": null
+    }
+  ],
+  "authentication_failures": [
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-export-401-1",
+      "key_slug": "ns-export-prod",
+      "reason": "revoked_key",
+      "endpoint": "POST /v1/exports",
+      "occurred_ago": {
+        "days": 3,
+        "hours": 8
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-export-401-2",
+      "key_slug": "ns-export-prod",
+      "reason": "revoked_key",
+      "endpoint": "POST /v1/exports",
+      "occurred_ago": {
+        "days": 2
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-export-401-3",
+      "key_slug": "ns-export-prod",
+      "reason": "revoked_key",
+      "endpoint": "POST /v1/exports",
+      "occurred_ago": {
+        "days": 1
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-export-401-4",
+      "key_slug": "ns-export-prod",
+      "reason": "revoked_key",
+      "endpoint": "POST /v1/exports",
+      "occurred_ago": {
+        "hours": 7
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-unknown-recent",
+      "key_slug": null,
+      "reason": "unknown_key",
+      "endpoint": "GET /v1/reports",
+      "occurred_ago": {
+        "days": 5
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-missing-old",
+      "key_slug": null,
+      "reason": "missing_credentials",
+      "endpoint": "GET /v1/datasets",
+      "occurred_ago": {
+        "days": 42
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-expired-old",
+      "key_slug": "ns-legacy-test",
+      "reason": "expired_key",
+      "endpoint": "GET /v1/reports",
+      "occurred_ago": {
+        "days": 85
+      }
+    },
+    {
+      "customer_reference": "CUST-2001",
+      "slug": "ns-unknown-historic",
+      "key_slug": null,
+      "reason": "unknown_key",
+      "endpoint": "GET /v1/reports",
+      "occurred_ago": {
+        "days": 190
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-missing-recent",
+      "key_slug": null,
+      "reason": "missing_credentials",
+      "endpoint": "GET /v1/datasets",
+      "occurred_ago": {
+        "days": 5
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-expired-old",
+      "key_slug": "lf-old-test",
+      "reason": "expired_key",
+      "endpoint": "GET /v1/reports",
+      "occurred_ago": {
+        "days": 74
+      }
+    },
+    {
+      "customer_reference": "CUST-2002",
+      "slug": "lf-unknown-historic",
+      "key_slug": null,
+      "reason": "unknown_key",
+      "endpoint": "GET /v1/reports",
+      "occurred_ago": {
+        "days": 125
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-missing-old",
+      "key_slug": null,
+      "reason": "missing_credentials",
+      "endpoint": "GET /v1/shipments",
+      "occurred_ago": {
+        "days": 33
+      }
+    },
+    {
+      "customer_reference": "CUST-2003",
+      "slug": "mf-unknown-historic",
+      "key_slug": null,
+      "reason": "unknown_key",
+      "endpoint": "GET /v1/reports",
+      "occurred_ago": {
+        "days": 120
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-missing-recent",
+      "key_slug": null,
+      "reason": "missing_credentials",
+      "endpoint": "GET /v1/reports",
+      "occurred_ago": {
+        "days": 2
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-old-revoked",
+      "key_slug": "rv-old",
+      "reason": "revoked_key",
+      "endpoint": "GET /v1/reports",
+      "occurred_ago": {
+        "days": 58
+      }
+    },
+    {
+      "customer_reference": "CUST-2004",
+      "slug": "rv-unknown-old",
+      "key_slug": null,
+      "reason": "unknown_key",
+      "endpoint": "GET /v1/datasets",
+      "occurred_ago": {
+        "days": 100
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-missing-recent",
+      "key_slug": null,
+      "reason": "missing_credentials",
+      "endpoint": "GET /v1/reports",
+      "occurred_ago": {
+        "days": 6
+      }
+    },
+    {
+      "customer_reference": "CUST-2005",
+      "slug": "sm-unknown-old",
+      "key_slug": null,
+      "reason": "unknown_key",
+      "endpoint": "GET /v1/reports",
+      "occurred_ago": {
+        "days": 80
+      }
+    },
+    {
+      "customer_reference": "CUST-2006",
+      "slug": "hl-scope-1",
+      "key_slug": "hl-reporting",
+      "reason": "insufficient_scope",
+      "endpoint": "POST /v1/exports",
+      "occurred_ago": {
+        "days": 2
+      }
+    },
+    {
+      "customer_reference": "CUST-2006",
+      "slug": "hl-scope-2",
+      "key_slug": "hl-reporting",
+      "reason": "insufficient_scope",
+      "endpoint": "POST /v1/exports",
+      "occurred_ago": {
+        "days": 1,
+        "hours": 4
+      }
+    },
+    {
+      "customer_reference": "CUST-2006",
+      "slug": "hl-scope-3",
+      "key_slug": "hl-reporting",
+      "reason": "insufficient_scope",
+      "endpoint": "POST /v1/exports",
+      "occurred_ago": {
+        "hours": 3
+      }
+    },
+    {
+      "customer_reference": "CUST-2006",
+      "slug": "hl-missing-noise",
+      "key_slug": null,
+      "reason": "missing_credentials",
+      "endpoint": "GET /v1/reports",
+      "occurred_ago": {
+        "days": 5
+      }
+    },
+    {
+      "customer_reference": "CUST-2006",
+      "slug": "hl-unknown-old",
+      "key_slug": null,
+      "reason": "unknown_key",
+      "endpoint": "POST /v1/exports",
+      "occurred_ago": {
+        "days": 44
+      }
+    },
+    {
+      "customer_reference": "CUST-2007",
+      "slug": "ap-missing-1",
+      "key_slug": null,
+      "reason": "missing_credentials",
+      "endpoint": "GET /v1/payments",
+      "occurred_ago": {
+        "days": 2
+      }
+    },
+    {
+      "customer_reference": "CUST-2007",
+      "slug": "ap-unknown-1",
+      "key_slug": null,
+      "reason": "unknown_key",
+      "endpoint": "GET /v1/payments",
+      "occurred_ago": {
+        "days": 1,
+        "hours": 6
+      }
+    },
+    {
+      "customer_reference": "CUST-2007",
+      "slug": "ap-missing-2",
+      "key_slug": null,
+      "reason": "missing_credentials",
+      "endpoint": "GET /v1/payments",
+      "occurred_ago": {
+        "hours": 9
+      }
+    },
+    {
+      "customer_reference": "CUST-2007",
+      "slug": "ap-unknown-2",
+      "key_slug": null,
+      "reason": "unknown_key",
+      "endpoint": "GET /v1/payments",
+      "occurred_ago": {
+        "hours": 2
+      }
+    },
+    {
+      "customer_reference": "CUST-2007",
+      "slug": "ap-unknown-old",
+      "key_slug": null,
+      "reason": "unknown_key",
+      "endpoint": "GET /v1/payments",
+      "occurred_ago": {
+        "days": 75
+      }
+    },
+    {
+      "customer_reference": "CUST-2008",
+      "slug": "pb-old-revoked",
+      "key_slug": "pb-retired",
+      "reason": "revoked_key",
+      "endpoint": "POST /v1/exports",
+      "occurred_ago": {
+        "days": 62
+      }
+    }
+  ]
+}

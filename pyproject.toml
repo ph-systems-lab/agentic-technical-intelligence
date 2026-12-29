@@ -1,0 +1,92 @@
+[project]
+name = "agentic-technical-intelligence"
+version = "0.1.0"
+description = "Agentic technical intelligence platform for AI-powered technical support investigations."
+requires-python = ">=3.13"
+dependencies = [
+    "alembic>=1.20.1",
+    "fastapi>=0.162.0",
+    "httpx2>=2.16.0",
+    "langgraph>=1.2.20,<2",
+    "langgraph-checkpoint-postgres>=3.3,<4",
+    "mcp>=2.3.0",
+    "openinference-instrumentation>=0.1.77",
+    "openinference-instrumentation-langchain>=0.1.86",
+    "openinference-semantic-conventions>=0.1.44",
+    "opentelemetry-exporter-otlp-proto-http>=1.45.2",
+    "opentelemetry-sdk>=1.45.2",
+    "prometheus-client>=0.26.0",
+    "psycopg[binary]>=3.3.7",
+    "pyjwt[crypto]>=2.15.1",
+    "sqlalchemy>=2.1.6",
+    "uvicorn>=0.54.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pip-audit>=2.10.1",
+    "pyrefly>=1.4.0",
+    "pytest>=9.2.0",
+    "pytest-xdist>=3.8.0",
+    "ruff>=0.17.3",
+]
+evaluation = [
+    "arize-phoenix-client>=3.8.0",
+    "httpx>=0.28.1",
+]
+
+# The evaluation group is installed by default so that CI type-checks and tests the evaluation
+# script; it is not a dependency of the application package.
+[tool.uv]
+default-groups = ["dev", "evaluation"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # Pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+    "C90", # mccabe complexity
+    "D",   # pydocstyle
+]
+ignore = [
+    "D100", # module docstrings
+    "D104", # package docstrings
+    "D105", # magic method docstrings
+    "D107", # __init__ docstrings (document the class instead)
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Makes the development scripts importable by their tests.
+pythonpath = ["scripts"]
+addopts = ["--strict-markers", "--strict-config", "-ra"]
+markers = [
+    "integration: requires a PostgreSQL database configured through DATABASE_URL",
+]
+
+[tool.pyrefly]
+project-includes = ["src", "tests", "migrations", "scripts"]
+# Match pytest, which puts tests/ (no __init__.py) and scripts/ (pythonpath) on the import path.
+search-path = ["src", "tests", "scripts"]
+python-version = "3.13"

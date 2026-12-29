@@ -1,0 +1,17 @@
+# Approved exceptions to the Python dependency vulnerability check:
+# uv run python scripts/audit_dependencies.py python
+#
+# One exception per line: <vulnerability ID> <review-by date YYYY-MM-DD> <justification>
+#
+#   GHSA-xxxx-xxxx-xxxx 2027-03-01 Only reachable through <feature>, which we never call; no fix released.
+#
+# - Use an ID that pip-audit reports (PYSEC-, GHSA-, or CVE-). An exception also matches every
+#   finding that lists the ID as an alias; the audit prints each finding it suppresses.
+# - The justification must explain why the vulnerability does not affect this project, or why it
+#   is accepted until a fix is available, and link to the upstream advisory or issue if useful.
+# - The review-by date is YYYY-MM-DD and at most 90 days ahead. After it passes, the check fails
+#   until the exception is removed or reviewed again with a new date.
+# - Add or extend an exception only through a reviewed pull request, and remove it once the
+#   dependency is upgraded.
+#
+# There are currently no exceptions.

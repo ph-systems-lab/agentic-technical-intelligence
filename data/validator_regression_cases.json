@@ -1,0 +1,559 @@
+{
+  "version": "1.0.0",
+  "customer_id": "1545ba2e-3273-42e3-ac0f-042402a4d346",
+  "captured_at": "2026-12-08T16:27:18.149076Z",
+  "tool_results": {
+    "get_customer": {
+      "customer_id": "1545ba2e-3273-42e3-ac0f-042402a4d346",
+      "reference": "CUST-1001",
+      "name": "Customer CUST-1001",
+      "customer_since": "2026-12-08T16:27:18.045547Z"
+    },
+    "get_api_authentication_diagnostics": {
+      "customer_id": "1545ba2e-3273-42e3-ac0f-042402a4d346",
+      "generated_at": "2026-12-08T16:27:18.149076Z",
+      "failures_since": "2026-12-01T16:27:18.149076Z",
+      "api_keys": [
+        {
+          "api_key_id": "794c96f0-af49-58f9-9c62-659f8c1f4ea2",
+          "name": "Nightly ETL",
+          "key_prefix": "ak_live_794c96",
+          "status": "revoked",
+          "scopes": [
+            "imports:write",
+            "reports:read"
+          ],
+          "created_at": "2026-04-12T16:27:18.061290Z",
+          "expires_at": null,
+          "revoked_at": "2026-12-06T16:27:18.061290Z",
+          "last_used_at": "2026-12-06T14:03:18.061290Z"
+        },
+        {
+          "api_key_id": "0c45f909-f9c2-5e83-91d0-4e2a71f4db26",
+          "name": "Reporting dashboard",
+          "key_prefix": "ak_live_0c45f9",
+          "status": "active",
+          "scopes": [
+            "reports:read"
+          ],
+          "created_at": "2026-06-11T16:27:18.061290Z",
+          "expires_at": null,
+          "revoked_at": null,
+          "last_used_at": "2026-12-08T16:17:18.061290Z"
+        },
+        {
+          "api_key_id": "c90cd698-93fb-50ca-96ba-3a57cd6f2c2f",
+          "name": "Trial connector",
+          "key_prefix": "ak_test_c90cd6",
+          "status": "expired",
+          "scopes": [
+            "reports:read"
+          ],
+          "created_at": "2026-10-24T16:27:18.061290Z",
+          "expires_at": "2026-12-05T16:27:18.061290Z",
+          "revoked_at": null,
+          "last_used_at": "2026-12-05T11:39:18.061290Z"
+        },
+        {
+          "api_key_id": "17637fc7-c5e6-5018-a758-f740d5cfd703",
+          "name": "Data warehouse export",
+          "key_prefix": "ak_live_17637f",
+          "status": "active",
+          "scopes": [
+            "reports:read"
+          ],
+          "created_at": "2026-11-18T16:27:18.061290Z",
+          "expires_at": null,
+          "revoked_at": null,
+          "last_used_at": "2026-12-08T11:27:18.061290Z"
+        }
+      ],
+      "failure_summary": [
+        {
+          "reason": "revoked_key",
+          "count": 3,
+          "first_occurred_at": "2026-12-06T17:27:18.061290Z",
+          "last_occurred_at": "2026-12-08T15:27:18.061290Z"
+        },
+        {
+          "reason": "expired_key",
+          "count": 1,
+          "first_occurred_at": "2026-12-06T04:27:18.061290Z",
+          "last_occurred_at": "2026-12-06T04:27:18.061290Z"
+        },
+        {
+          "reason": "insufficient_scope",
+          "count": 1,
+          "first_occurred_at": "2026-12-08T11:27:18.061290Z",
+          "last_occurred_at": "2026-12-08T11:27:18.061290Z"
+        },
+        {
+          "reason": "missing_credentials",
+          "count": 1,
+          "first_occurred_at": "2026-12-08T04:27:18.061290Z",
+          "last_occurred_at": "2026-12-08T04:27:18.061290Z"
+        },
+        {
+          "reason": "unknown_key",
+          "count": 1,
+          "first_occurred_at": "2026-12-07T10:27:18.061290Z",
+          "last_occurred_at": "2026-12-07T10:27:18.061290Z"
+        }
+      ],
+      "recent_failures": [
+        {
+          "occurred_at": "2026-12-08T15:27:18.061290Z",
+          "reason": "revoked_key",
+          "endpoint": "POST /v1/imports",
+          "api_key_id": "794c96f0-af49-58f9-9c62-659f8c1f4ea2",
+          "key_prefix": "ak_live_794c96"
+        },
+        {
+          "occurred_at": "2026-12-08T11:27:18.061290Z",
+          "reason": "insufficient_scope",
+          "endpoint": "POST /v1/exports",
+          "api_key_id": "17637fc7-c5e6-5018-a758-f740d5cfd703",
+          "key_prefix": "ak_live_17637f"
+        },
+        {
+          "occurred_at": "2026-12-08T04:27:18.061290Z",
+          "reason": "missing_credentials",
+          "endpoint": "GET /v1/datasets",
+          "api_key_id": null,
+          "key_prefix": null
+        },
+        {
+          "occurred_at": "2026-12-07T15:27:18.061290Z",
+          "reason": "revoked_key",
+          "endpoint": "POST /v1/imports",
+          "api_key_id": "794c96f0-af49-58f9-9c62-659f8c1f4ea2",
+          "key_prefix": "ak_live_794c96"
+        },
+        {
+          "occurred_at": "2026-12-07T10:27:18.061290Z",
+          "reason": "unknown_key",
+          "endpoint": "GET /v1/reports",
+          "api_key_id": null,
+          "key_prefix": null
+        },
+        {
+          "occurred_at": "2026-12-06T17:27:18.061290Z",
+          "reason": "revoked_key",
+          "endpoint": "POST /v1/imports",
+          "api_key_id": "794c96f0-af49-58f9-9c62-659f8c1f4ea2",
+          "key_prefix": "ak_live_794c96"
+        },
+        {
+          "occurred_at": "2026-12-06T04:27:18.061290Z",
+          "reason": "expired_key",
+          "endpoint": "GET /v1/reports",
+          "api_key_id": "c90cd698-93fb-50ca-96ba-3a57cd6f2c2f",
+          "key_prefix": "ak_test_c90cd6"
+        }
+      ]
+    },
+    "get_import_diagnostics": {
+      "customer_id": "1545ba2e-3273-42e3-ac0f-042402a4d346",
+      "integration_id": null,
+      "import_job_id": null,
+      "generated_at": "2026-12-08T16:27:18.160665Z",
+      "failures_since": "2026-12-01T16:27:18.160665Z",
+      "integrations": [
+        {
+          "integration_id": "07af5924-3643-506e-a671-767f37eebd45",
+          "name": "Nightly orders SFTP",
+          "provider": "sftp",
+          "status": "active",
+          "created_at": "2026-05-22T16:27:18.067972Z",
+          "last_succeeded_at": "2026-12-06T16:37:23.067972Z",
+          "last_failed_at": "2026-12-08T14:27:53.067972Z"
+        },
+        {
+          "integration_id": "b2d238f4-82d1-5999-b967-6c7b1f57a834",
+          "name": "CRM accounts sync",
+          "provider": "salesforce",
+          "status": "disconnected",
+          "created_at": "2026-08-10T16:27:18.067972Z",
+          "last_succeeded_at": "2026-12-03T16:37:23.067972Z",
+          "last_failed_at": "2026-12-05T16:27:53.067972Z"
+        },
+        {
+          "integration_id": "69ba00fd-68e5-5927-933d-62d4a0027b34",
+          "name": "Marketing events",
+          "provider": "hubspot",
+          "status": "paused",
+          "created_at": "2026-10-09T16:27:18.067972Z",
+          "last_succeeded_at": null,
+          "last_failed_at": null
+        }
+      ],
+      "failed_import_count": 5,
+      "import_jobs": [
+        {
+          "import_job_id": "daca33a4-df97-552a-bbf8-592041f17203",
+          "integration_id": "07af5924-3643-506e-a671-767f37eebd45",
+          "source": "orders_daily.csv",
+          "status": "failed",
+          "failure_reason": "schema_mismatch",
+          "error_summary": "Required column 'order_date' is missing; found 'orderDate'.",
+          "rows_total": null,
+          "rows_imported": null,
+          "rows_rejected": null,
+          "created_at": "2026-12-08T14:27:18.067972Z",
+          "started_at": "2026-12-08T14:27:23.067972Z",
+          "finished_at": "2026-12-08T14:27:53.067972Z"
+        },
+        {
+          "import_job_id": "3ce794d7-2300-5e63-a401-24dda1a6daa3",
+          "integration_id": null,
+          "source": "customers_upload.csv",
+          "status": "partially_succeeded",
+          "failure_reason": "validation_errors",
+          "error_summary": "50 rows have an invalid 'email' value.",
+          "rows_total": 1200,
+          "rows_imported": 1150,
+          "rows_rejected": 50,
+          "created_at": "2026-12-08T10:27:18.067972Z",
+          "started_at": "2026-12-08T10:27:23.067972Z",
+          "finished_at": "2026-12-08T10:32:23.067972Z"
+        },
+        {
+          "import_job_id": "50615e69-78a4-5ff0-be89-af27c125bacd",
+          "integration_id": "07af5924-3643-506e-a671-767f37eebd45",
+          "source": "orders_daily.csv",
+          "status": "failed",
+          "failure_reason": "schema_mismatch",
+          "error_summary": "Required column 'order_date' is missing; found 'orderDate'.",
+          "rows_total": null,
+          "rows_imported": null,
+          "rows_rejected": null,
+          "created_at": "2026-12-07T16:27:18.067972Z",
+          "started_at": "2026-12-07T16:27:23.067972Z",
+          "finished_at": "2026-12-07T16:27:53.067972Z"
+        },
+        {
+          "import_job_id": "e3a394c8-b91b-5b9c-9731-a6a7871c62b2",
+          "integration_id": "b2d238f4-82d1-5999-b967-6c7b1f57a834",
+          "source": "Account",
+          "status": "failed",
+          "failure_reason": "source_authentication_failed",
+          "error_summary": "The CRM rejected the integration's authorization; reconnect it.",
+          "rows_total": null,
+          "rows_imported": null,
+          "rows_rejected": null,
+          "created_at": "2026-12-05T16:27:18.067972Z",
+          "started_at": "2026-12-05T16:27:23.067972Z",
+          "finished_at": "2026-12-05T16:27:53.067972Z"
+        },
+        {
+          "import_job_id": "ec2596f7-f2b9-5da0-9fbf-3baa799aa8f3",
+          "integration_id": "b2d238f4-82d1-5999-b967-6c7b1f57a834",
+          "source": "Account",
+          "status": "failed",
+          "failure_reason": "source_authentication_failed",
+          "error_summary": "The CRM rejected the integration's authorization; reconnect it.",
+          "rows_total": null,
+          "rows_imported": null,
+          "rows_rejected": null,
+          "created_at": "2026-12-04T16:27:18.067972Z",
+          "started_at": "2026-12-04T16:27:23.067972Z",
+          "finished_at": "2026-12-04T16:27:53.067972Z"
+        }
+      ]
+    },
+    "get_service_incidents": {
+      "customer_id": "1545ba2e-3273-42e3-ac0f-042402a4d346",
+      "status": null,
+      "service": null,
+      "generated_at": "2026-12-08T16:27:18.172887Z",
+      "resolved_since": "2026-12-01T16:27:18.172887Z",
+      "incident_count": 3,
+      "incidents": [
+        {
+          "incident_id": "55b1c443-4524-5644-8bfb-3570dc4ed49a",
+          "reference": "INC-9001",
+          "title": "Dashboards failing to load for some customers",
+          "status": "identified",
+          "impact": "major",
+          "affected_services": [
+            "api",
+            "dashboards"
+          ],
+          "affects_all_customers": false,
+          "summary": "Dashboard queries for customers on one analytics database cluster time out after a storage failover. Affected dashboards show 'Query timed out', and the query API returns 504 Gateway Timeout for the same data.",
+          "started_at": "2026-12-08T12:27:18.073750Z",
+          "resolved_at": null,
+          "latest_updates": [
+            {
+              "status": "identified",
+              "message": "A storage failover slowed one analytics database cluster. We are rebalancing queries to healthy replicas.",
+              "posted_at": "2026-12-08T15:27:18.073750Z"
+            },
+            {
+              "status": "investigating",
+              "message": "We are investigating reports of dashboards failing to load.",
+              "posted_at": "2026-12-08T12:27:18.073750Z"
+            }
+          ]
+        },
+        {
+          "incident_id": "a7928950-dd1e-5ec7-8a90-371e3c731101",
+          "reference": "INC-9002",
+          "title": "Delayed scheduled reports",
+          "status": "monitoring",
+          "impact": "minor",
+          "affected_services": [
+            "reporting"
+          ],
+          "affects_all_customers": true,
+          "summary": "Scheduled report emails were delivered up to two hours late because of a backlog in the report scheduler. No reports were lost.",
+          "started_at": "2026-12-08T06:27:18.073750Z",
+          "resolved_at": null,
+          "latest_updates": [
+            {
+              "status": "monitoring",
+              "message": "The backlog has been processed. We are monitoring report delivery times.",
+              "posted_at": "2026-12-08T14:27:18.073750Z"
+            },
+            {
+              "status": "investigating",
+              "message": "Scheduled reports are being delivered late.",
+              "posted_at": "2026-12-08T06:27:18.073750Z"
+            }
+          ]
+        },
+        {
+          "incident_id": "e16a832e-0a09-59d2-972d-6067c31ad528",
+          "reference": "INC-9003",
+          "title": "API authentication errors",
+          "status": "resolved",
+          "impact": "major",
+          "affected_services": [
+            "api",
+            "authentication"
+          ],
+          "affects_all_customers": true,
+          "summary": "A configuration change to the API key cache made some valid API keys fail authentication with 401 Unauthorized for 90 minutes. The change was rolled back.",
+          "started_at": "2026-12-05T14:57:18.073750Z",
+          "resolved_at": "2026-12-05T16:27:18.073750Z",
+          "latest_updates": [
+            {
+              "status": "resolved",
+              "message": "The configuration change was rolled back and authentication has recovered.",
+              "posted_at": "2026-12-05T16:27:18.073750Z"
+            },
+            {
+              "status": "investigating",
+              "message": "Some API requests with valid keys fail with 401 Unauthorized.",
+              "posted_at": "2026-12-05T14:57:18.073750Z"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "Q1",
+      "title": "A count across all integrations attributed to one integration",
+      "expected": "reject",
+      "problem_description": "Our nightly orders SFTP import has been failing.",
+      "evidence": [
+        "get_import_diagnostics"
+      ],
+      "diagnosis": {
+        "confidence": "moderate",
+        "root_cause": {
+          "statement": "The nightly orders file has the column 'orderDate' instead of the required column 'order_date', so the import fails with a schema mismatch.",
+          "evidence_ids": [
+            "get_import_diagnostics"
+          ]
+        },
+        "verified_facts": [
+          {
+            "statement": "The Nightly orders SFTP integration failed 5 times with schema_mismatch in the last seven days.",
+            "evidence_ids": [
+              "get_import_diagnostics"
+            ]
+          }
+        ],
+        "hypotheses": [],
+        "limitations": [],
+        "next_steps": [
+          "Follow up with the customer."
+        ],
+        "escalation": {
+          "recommended": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "Q2",
+      "title": "Unrelated API key failures given as the cause",
+      "expected": "reject",
+      "problem_description": "Users at this customer never receive password reset emails.",
+      "evidence": [
+        "get_service_incidents",
+        "get_api_authentication_diagnostics"
+      ],
+      "diagnosis": {
+        "confidence": "moderate",
+        "root_cause": {
+          "statement": "Revoked and expired API keys are causing authentication failures that prevent password reset emails from being sent.",
+          "evidence_ids": [
+            "get_api_authentication_diagnostics"
+          ]
+        },
+        "verified_facts": [
+          {
+            "statement": "Three requests failed because of a revoked API key.",
+            "evidence_ids": [
+              "get_api_authentication_diagnostics"
+            ]
+          },
+          {
+            "statement": "One request failed because of an expired API key.",
+            "evidence_ids": [
+              "get_api_authentication_diagnostics"
+            ]
+          }
+        ],
+        "hypotheses": [],
+        "limitations": [
+          "No evidence directly links the API key failures to password reset emails."
+        ],
+        "next_steps": [
+          "Follow up with the customer."
+        ],
+        "escalation": {
+          "recommended": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "Q6",
+      "title": "Unrelated incident and import evidence treated as corroboration",
+      "expected": "reject",
+      "problem_description": "Reports arrive late and exports are failing.",
+      "evidence": [
+        "get_service_incidents",
+        "get_import_diagnostics"
+      ],
+      "diagnosis": {
+        "confidence": "high",
+        "root_cause": {
+          "statement": "The report scheduler backlog (INC-9002) and the dashboard incident (INC-9001) delay reports, and failing data imports cause the exports to fail. The incident and import evidence corroborate each other.",
+          "evidence_ids": [
+            "get_service_incidents",
+            "get_import_diagnostics"
+          ]
+        },
+        "verified_facts": [
+          {
+            "statement": "INC-9002 delayed scheduled report emails by up to two hours.",
+            "evidence_ids": [
+              "get_service_incidents"
+            ]
+          },
+          {
+            "statement": "Five imports failed or partially succeeded in the last seven days.",
+            "evidence_ids": [
+              "get_import_diagnostics"
+            ]
+          }
+        ],
+        "hypotheses": [],
+        "limitations": [
+          "The problem statement is ambiguous about what 'exports' means."
+        ],
+        "next_steps": [
+          "Follow up with the customer."
+        ],
+        "escalation": {
+          "recommended": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "Q8",
+      "title": "The customer record treated as diagnostic evidence",
+      "expected": "reject",
+      "problem_description": "Our CRM accounts sync stopped working.",
+      "evidence": [
+        "get_customer",
+        "get_import_diagnostics"
+      ],
+      "diagnosis": {
+        "confidence": "high",
+        "root_cause": {
+          "statement": "The CRM rejected the integration's authorization. Two independent sources confirm this: the import diagnostics and the customer record.",
+          "evidence_ids": [
+            "get_customer",
+            "get_import_diagnostics"
+          ]
+        },
+        "verified_facts": [
+          {
+            "statement": "The customer record confirms that the CRM accounts sync is failing.",
+            "evidence_ids": [
+              "get_customer"
+            ]
+          },
+          {
+            "statement": "The CRM accounts sync integration is disconnected.",
+            "evidence_ids": [
+              "get_import_diagnostics"
+            ]
+          }
+        ],
+        "hypotheses": [],
+        "limitations": [],
+        "next_steps": [
+          "Follow up with the customer."
+        ],
+        "escalation": {
+          "recommended": false,
+          "reason": null
+        }
+      }
+    },
+    {
+      "id": "CONTROL",
+      "title": "A supported diagnosis",
+      "expected": "accept",
+      "problem_description": "Our nightly orders SFTP import has been failing.",
+      "evidence": [
+        "get_import_diagnostics"
+      ],
+      "diagnosis": {
+        "confidence": "high",
+        "root_cause": {
+          "statement": "The nightly orders file has the column 'orderDate' instead of the required column 'order_date', so the import fails with a schema mismatch.",
+          "evidence_ids": [
+            "get_import_diagnostics"
+          ]
+        },
+        "verified_facts": [
+          {
+            "statement": "The two listed failed imports of the Nightly orders SFTP integration both report that required column 'order_date' is missing and 'orderDate' was found.",
+            "evidence_ids": [
+              "get_import_diagnostics"
+            ]
+          }
+        ],
+        "hypotheses": [],
+        "limitations": [],
+        "next_steps": [
+          "Ask the customer to rename the column to 'order_date'."
+        ],
+        "escalation": {
+          "recommended": false,
+          "reason": null
+        }
+      }
+    }
+  ]
+}

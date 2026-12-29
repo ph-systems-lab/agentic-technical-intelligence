@@ -1,0 +1,97 @@
+{
+  "incidents": [
+    {
+      "slug": "dashboard-timeouts",
+      "note": "Affects only the synthetic customers.",
+      "reference": "INC-9001",
+      "title": "Dashboards failing to load for some customers",
+      "status": "identified",
+      "impact": "major",
+      "services": ["dashboards", "api"],
+      "affects_all_customers": false,
+      "summary": "Dashboard queries for customers on one analytics database cluster time out after a storage failover. Affected dashboards show 'Query timed out', and the query API returns 504 Gateway Timeout for the same data.",
+      "started_ago": {"hours": 4},
+      "resolved_ago": null,
+      "updates": [
+        {
+          "status": "investigating",
+          "posted_ago": {"hours": 4},
+          "message": "We are investigating reports of dashboards failing to load."
+        },
+        {
+          "status": "identified",
+          "posted_ago": {"hours": 1},
+          "message": "A storage failover slowed one analytics database cluster. We are rebalancing queries to healthy replicas."
+        }
+      ]
+    },
+    {
+      "slug": "report-delays",
+      "reference": "INC-9002",
+      "title": "Delayed scheduled reports",
+      "status": "monitoring",
+      "impact": "minor",
+      "services": ["reporting"],
+      "affects_all_customers": true,
+      "summary": "Scheduled report emails were delivered up to two hours late because of a backlog in the report scheduler. No reports were lost.",
+      "started_ago": {"hours": 10},
+      "resolved_ago": null,
+      "updates": [
+        {
+          "status": "investigating",
+          "posted_ago": {"hours": 10},
+          "message": "Scheduled reports are being delivered late."
+        },
+        {
+          "status": "monitoring",
+          "posted_ago": {"hours": 2},
+          "message": "The backlog has been processed. We are monitoring report delivery times."
+        }
+      ]
+    },
+    {
+      "slug": "api-authentication-errors",
+      "reference": "INC-9003",
+      "title": "API authentication errors",
+      "status": "resolved",
+      "impact": "major",
+      "services": ["api", "authentication"],
+      "affects_all_customers": true,
+      "summary": "A configuration change to the API key cache made some valid API keys fail authentication with 401 Unauthorized for 90 minutes. The change was rolled back.",
+      "started_ago": {"days": 3, "hours": 1.5},
+      "resolved_ago": {"days": 3},
+      "updates": [
+        {
+          "status": "investigating",
+          "posted_ago": {"days": 3, "hours": 1.5},
+          "message": "Some API requests with valid keys fail with 401 Unauthorized."
+        },
+        {
+          "status": "resolved",
+          "posted_ago": {"days": 3},
+          "message": "The configuration change was rolled back and authentication has recovered."
+        }
+      ]
+    },
+    {
+      "slug": "import-outage",
+      "note": "Resolved before the lookup period.",
+      "reference": "INC-9004",
+      "title": "Data import processing outage",
+      "status": "resolved",
+      "impact": "critical",
+      "services": ["data_imports", "integrations"],
+      "affects_all_customers": true,
+      "summary": "Imports were not processed for three hours while the import workers were unavailable. Queued imports ran after recovery.",
+      "started_ago": {"days": 20},
+      "resolved_ago": {"days": 19, "hours": 21},
+      "updates": [
+        {
+          "status": "resolved",
+          "posted_ago": {"days": 19, "hours": 21},
+          "message": "Import processing has recovered."
+        }
+      ]
+    }
+  ]
+}

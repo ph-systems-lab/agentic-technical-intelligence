@@ -1,0 +1,99 @@
+{
+  "api_keys": [
+    {
+      "slug": "reporting",
+      "name": "Reporting dashboard",
+      "environment": "live",
+      "scopes": ["reports:read"],
+      "created_ago": {"days": 180},
+      "last_used_ago": {"minutes": 10}
+    },
+    {
+      "slug": "nightly-etl",
+      "note": "Revoked two days ago, but the nightly import still sends it.",
+      "name": "Nightly ETL",
+      "environment": "live",
+      "scopes": ["imports:write", "reports:read"],
+      "created_ago": {"days": 240},
+      "last_used_ago": {"days": 2.1},
+      "revoked_ago": {"days": 2}
+    },
+    {
+      "slug": "trial-connector",
+      "name": "Trial connector",
+      "environment": "test",
+      "scopes": ["reports:read"],
+      "created_ago": {"days": 45},
+      "last_used_ago": {"days": 3.2},
+      "expires_ago": {"days": 3}
+    },
+    {
+      "slug": "warehouse-export",
+      "note": "Active, but lacks the scope the export endpoint requires.",
+      "name": "Data warehouse export",
+      "environment": "live",
+      "scopes": ["reports:read"],
+      "created_ago": {"days": 20},
+      "last_used_ago": {"hours": 5}
+    }
+  ],
+  "authentication_failures": [
+    {
+      "slug": "etl-revoked-1",
+      "key_slug": "nightly-etl",
+      "reason": "revoked_key",
+      "endpoint": "POST /v1/imports",
+      "occurred_ago": {"hours": 1}
+    },
+    {
+      "slug": "etl-revoked-2",
+      "key_slug": "nightly-etl",
+      "reason": "revoked_key",
+      "endpoint": "POST /v1/imports",
+      "occurred_ago": {"hours": 25}
+    },
+    {
+      "slug": "etl-revoked-3",
+      "key_slug": "nightly-etl",
+      "reason": "revoked_key",
+      "endpoint": "POST /v1/imports",
+      "occurred_ago": {"hours": 47}
+    },
+    {
+      "slug": "export-scope",
+      "key_slug": "warehouse-export",
+      "reason": "insufficient_scope",
+      "endpoint": "POST /v1/exports",
+      "occurred_ago": {"hours": 5}
+    },
+    {
+      "slug": "no-credentials",
+      "key_slug": null,
+      "reason": "missing_credentials",
+      "endpoint": "GET /v1/datasets",
+      "occurred_ago": {"hours": 12}
+    },
+    {
+      "slug": "unknown-key",
+      "key_slug": null,
+      "reason": "unknown_key",
+      "endpoint": "GET /v1/reports",
+      "occurred_ago": {"hours": 30}
+    },
+    {
+      "slug": "trial-expired",
+      "key_slug": "trial-connector",
+      "reason": "expired_key",
+      "endpoint": "GET /v1/reports",
+      "occurred_ago": {"hours": 60}
+    },
+    {
+      "slug": "old-unknown-key",
+      "note": "Before the seven-day diagnostics period.",
+      "key_slug": null,
+      "reason": "unknown_key",
+      "endpoint": "GET /v1/reports",
+      "occurred_ago": {"days": 10}
+    }
+  ]
+}

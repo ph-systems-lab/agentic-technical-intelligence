@@ -1,0 +1,127 @@
+{
+  "integrations": [
+    {
+      "slug": "sftp-orders",
+      "name": "Nightly orders SFTP",
+      "provider": "sftp",
+      "status": "active",
+      "created_ago": {"days": 200}
+    },
+    {
+      "slug": "crm-accounts",
+      "note": "The CRM no longer accepts the integration's authorization.",
+      "name": "CRM accounts sync",
+      "provider": "salesforce",
+      "status": "disconnected",
+      "created_ago": {"days": 120}
+    },
+    {
+      "slug": "marketing-events",
+      "name": "Marketing events",
+      "provider": "hubspot",
+      "status": "paused",
+      "created_ago": {"days": 60}
+    }
+  ],
+  "import_jobs": [
+    {
+      "slug": "orders-3",
+      "integration_slug": "sftp-orders",
+      "source": "orders_daily.csv",
+      "status": "succeeded",
+      "created_ago": {"days": 3},
+      "duration": {"minutes": 10},
+      "rows": {"total": 48210, "imported": 48210, "rejected": 0}
+    },
+    {
+      "slug": "orders-2",
+      "integration_slug": "sftp-orders",
+      "source": "orders_daily.csv",
+      "status": "succeeded",
+      "created_ago": {"days": 2},
+      "duration": {"minutes": 10},
+      "rows": {"total": 47995, "imported": 47995, "rejected": 0}
+    },
+    {
+      "slug": "orders-1",
+      "note": "The customer renamed a column in its export, so the last two nightly imports failed.",
+      "integration_slug": "sftp-orders",
+      "source": "orders_daily.csv",
+      "status": "failed",
+      "created_ago": {"days": 1},
+      "duration": {"seconds": 30},
+      "failure_reason": "schema_mismatch",
+      "error_summary": "Required column 'order_date' is missing; found 'orderDate'."
+    },
+    {
+      "slug": "orders-0",
+      "integration_slug": "sftp-orders",
+      "source": "orders_daily.csv",
+      "status": "failed",
+      "created_ago": {"hours": 2},
+      "duration": {"seconds": 30},
+      "failure_reason": "schema_mismatch",
+      "error_summary": "Required column 'order_date' is missing; found 'orderDate'."
+    },
+    {
+      "slug": "crm-5",
+      "integration_slug": "crm-accounts",
+      "source": "Account",
+      "status": "succeeded",
+      "created_ago": {"days": 5},
+      "duration": {"minutes": 10},
+      "rows": {"total": 1830, "imported": 1830, "rejected": 0}
+    },
+    {
+      "slug": "crm-4",
+      "integration_slug": "crm-accounts",
+      "source": "Account",
+      "status": "failed",
+      "created_ago": {"days": 4},
+      "duration": {"seconds": 30},
+      "failure_reason": "source_authentication_failed",
+      "error_summary": "The CRM rejected the integration's authorization; reconnect it."
+    },
+    {
+      "slug": "crm-3",
+      "integration_slug": "crm-accounts",
+      "source": "Account",
+      "status": "failed",
+      "created_ago": {"days": 3},
+      "duration": {"seconds": 30},
+      "failure_reason": "source_authentication_failed",
+      "error_summary": "The CRM rejected the integration's authorization; reconnect it."
+    },
+    {
+      "slug": "upload-customers",
+      "integration_slug": null,
+      "source": "customers_upload.csv",
+      "status": "partially_succeeded",
+      "created_ago": {"hours": 6},
+      "duration": {"minutes": 5},
+      "rows": {"total": 1200, "imported": 1150, "rejected": 50},
+      "failure_reason": "validation_errors",
+      "error_summary": "50 rows have an invalid 'email' value."
+    },
+    {
+      "slug": "upload-products",
+      "note": "Still running.",
+      "integration_slug": null,
+      "source": "products_upload.csv",
+      "status": "running",
+      "created_ago": {"minutes": 12},
+      "duration": null
+    },
+    {
+      "slug": "upload-old",
+      "note": "Before the seven-day diagnostics period.",
+      "integration_slug": null,
+      "source": "legacy_export.xlsx",
+      "status": "failed",
+      "created_ago": {"days": 10},
+      "duration": {"seconds": 30},
+      "failure_reason": "invalid_file",
+      "error_summary": "The file is not a CSV file."
+    }
+  ]
+}

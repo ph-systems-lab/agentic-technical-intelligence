@@ -1,0 +1,15 @@
+# Provisions the local Prometheus as Grafana's default datasource; compose.yaml mounts it
+# read-only. Dashboards refer to it by its fixed UID.
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    # Grafana and Prometheus both use host networking, so this is this machine's loopback address.
+    url: http://127.0.0.1:9090
+    isDefault: true
+    editable: false
+    jsonData:
+      timeInterval: 15s

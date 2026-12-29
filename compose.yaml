@@ -1,0 +1,239 @@
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # PostgreSQL 18+ images keep data under a versioned subdirectory of this path.
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  # Arize Phoenix: trace UI and OTLP collector at http://localhost:6006, reachable from this
+  # machine only. Traces may contain prompts, responses, and tool results (see
+  # OTEL_CAPTURE_CONTENT in .env.example), which is acceptable only for synthetic data.
+  phoenix:
+    image: arizephoenix/phoenix:version-21.1.0
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data
+      # Phoenix requires sign-in when it listens on a non-loopback address, as it must inside a
+      # container. The port below is published on 127.0.0.1 only, so the local demo runs without
+      # sign-in. Never publish this service on another address without enabling authentication.
+      PHOENIX_ENABLE_AUTH: "false"
+      # Disables Phoenix's own usage analytics.
+      PHOENIX_TELEMETRY_ENABLED: "false"
+    ports:
+      # UI, REST API, and OTLP/HTTP trace ingestion.
+      - "127.0.0.1:${PHOENIX_PORT:-6006}:6006"
+    volumes:
+      - phoenix-data:/mnt/data
+    healthcheck:
+      # The image has no shell or curl, so its Python checks the health endpoint.
+      test:
+        - CMD
+        - /usr/bin/python3.13
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:6006/healthz', timeout=5)
+      interval: 5s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+  # Local metrics: Prometheus at http://localhost:9090 and Grafana at http://localhost:3000, with the
+  # dashboards in monitoring/grafana/dashboards. The launchers start them; to start them by hand, run
+  # `docker compose --profile monitoring up -d --wait prometheus grafana`. Both use host
+  # networking and listen on 127.0.0.1 only, so Prometheus can scrape host-run processes and vLLM on
+  # this machine's loopback address (see monitoring/prometheus/prometheus.yml) without them
+  # listening on another address. On Docker Desktop for macOS, host networking must be enabled; see
+  # docs/grafana.md.
+  prometheus:
+    profiles: [monitoring]
+    image: prom/prometheus:v3.15.1
+    network_mode: host
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+      - --storage.tsdb.retention.size=1GB
+      - --web.listen-address=127.0.0.1:9090
+      # Records a zero at each counter's and histogram's creation time, from the _created samples
+      # that prometheus-client exposes. Without it, increase() and rate() miss an event that a
+      # process records before Prometheus first scrapes it, such as a worker's first job claim.
+      - --enable-feature=created-timestamp-zero-ingestion
+    volumes:
+      # scripts/run_local_mac.sh sets PROMETHEUS_CONFIG=prometheus-mac.yml; see that file.
+      - ./monitoring/prometheus/${PROMETHEUS_CONFIG:-prometheus.yml}:/etc/prometheus/prometheus.yml:ro
+      # The worker targets; the launchers set PROMETHEUS_TARGETS_DIR to the directory where they
+      # write them from NUM_WORKERS. A directory, not the file, so that Prometheus sees the file
+      # that replaces it.
+      - ${PROMETHEUS_TARGETS_DIR:-./monitoring/prometheus/targets}:/etc/prometheus/targets:ro
+      - prometheus-data:/prometheus
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9090/-/ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  grafana:
+    profiles: [monitoring]
+    image: grafana/grafana:13.3.0
+    network_mode: host
+    depends_on:
+      prometheus:
+        condition: service_healthy
+    environment:
+      GF_SERVER_HTTP_ADDR: 127.0.0.1
+      GF_SERVER_HTTP_PORT: "3000"
+      # Like Phoenix, the local demo runs without sign-in: every visitor is an administrator.
+      # Grafana listens on 127.0.0.1 only; never make it reachable from another address without
+      # enabling authentication.
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      # Disables Grafana's usage analytics, update checks, and news feed.
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/etc/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/api/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # GPU metrics for Prometheus, one service per GPU backend like vLLM; start the one for your GPU
+  # with Prometheus and Grafana. Both use host networking and listen on 127.0.0.1 only.
+  #
+  # AMD: node_exporter with only its drm collector, which reads utilization and VRAM of amdgpu
+  # devices from sysfs (node_drm_* metrics). It needs no ROCm or device access; validated on a
+  # Radeon AI PRO R9700.
+  gpu-metrics-rocm:
+    profiles: [gpu-metrics-rocm]
+    image: prom/node-exporter:v1.12.1
+    network_mode: host
+    command:
+      - --path.sysfs=/host/sys
+      - --collector.disable-defaults
+      - --collector.drm
+      - --web.listen-address=127.0.0.1:9100
+    volumes:
+      - /sys:/host/sys:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9100/metrics"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  # NVIDIA: NVIDIA's DCGM exporter (DCGM_FI_* metrics). Needs the NVIDIA Container Toolkit. Not yet
+  # validated: GeForce cards may lack some of its default metrics, which it then omits.
+  gpu-metrics-cuda:
+    profiles: [gpu-metrics-cuda]
+    image: nvcr.io/nvidia/k8s/dcgm-exporter:4.5.2-4.8.1-ubuntu22.04
+    network_mode: host
+    gpus: all
+    # DCGM collects every 30 seconds by default; 2 seconds matches the gpu scrape interval.
+    command: [--address=127.0.0.1:9400, --collect-interval=2000]
+
+  # Local demo only: an OIDC provider with fictional engineer accounts. Start it with
+  # `docker compose --profile demo up -d --wait`. Never use this realm or its credentials outside
+  # local development; see "Local demo sign-in" in docs/local-development.md.
+  keycloak:
+    profiles: [demo]
+    image: quay.io/keycloak/keycloak:26.4
+    # Development mode keeps its data in the container, so the realm is imported again whenever the
+    # container is recreated, for example after `docker compose --profile demo down`.
+    command: [start-dev, --import-realm]
+    environment:
+      # Fixes the issuer to the address that both the browser and the API use.
+      KC_HOSTNAME: http://localhost:8080
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./demo/keycloak/ati-demo-realm.json:/opt/keycloak/data/import/ati-demo-realm.json:ro
+    healthcheck:
+      # The image has no curl, so the readiness endpoint is requested over bash's /dev/tcp.
+      test:
+        - CMD-SHELL
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/9000 &&
+          printf 'GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 &&
+          grep -q '"status": "UP"' <&3
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  # Local vLLM inference, one service per GPU backend; start only one of them. Both serve
+  # INFERENCE_MODEL from .env on http://127.0.0.1:8002/v1 (the API uses port 8000) and keep
+  # downloaded models in ~/vllm-models. scripts/run_local.sh starts vllm-<GPU_BACKEND>; see the
+  # "vLLM in Compose" in docs/local-development.md to start one by hand.
+  vllm-rocm:
+    profiles: [vllm-rocm]
+    # AMD ROCm; validated on a Radeon AI PRO R9700 (gfx1201).
+    image: vllm/vllm-openai-rocm:v0.33.0-rocm100
+    <<: &vllm-common
+      network_mode: host
+      ipc: host
+      volumes:
+        - ${HOME}/vllm-models:/root/.cache/huggingface
+      healthcheck:
+        test:
+          - CMD
+          - python3
+          - -c
+          - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=5)
+        interval: 10s
+        timeout: 10s
+        retries: 3
+        # Covers the first model download and load.
+        start_period: 15m
+    devices: [/dev/kfd, /dev/dri]
+    # RENDER_GID must be the host's render group ID: getent group render | cut -d: -f3
+    # scripts/run_local.sh sets it. Without it, the image's own render group is used, which may
+    # have another ID.
+    group_add: [video, "${RENDER_GID:-render}"]
+    security_opt: [seccomp=unconfined]
+    environment:
+      HIP_VISIBLE_DEVICES: "0"
+    # A string, not a list, so that an unset VLLM_REASONING_PARSER adds no argument. Compose splits
+    # it into arguments without a shell; scripts/run_local.sh accepts only parser names.
+    command: >-
+      ${INFERENCE_MODEL:-} --host=127.0.0.1 --port=8002 --max-model-len=16384
+      --gpu-memory-utilization=0.85
+      ${VLLM_REASONING_PARSER:+--reasoning-parser=${VLLM_REASONING_PARSER}}
+
+  vllm-cuda:
+    profiles: [vllm-cuda]
+    # NVIDIA CUDA; validated only on a 12 GB GeForce RTX 5070. Needs the NVIDIA Container Toolkit.
+    image: vllm/vllm-openai:v0.33.0
+    <<: *vllm-common
+    gpus: all
+    # As for vllm-rocm. --gpu-memory-utilization is tuned for a 12 GB card that also drives the
+    # desktop: 0.85 leaves too little KV cache for one 16k request, and 0.88 or more can exceed the
+    # memory the desktop leaves free.
+    command: >-
+      ${INFERENCE_MODEL:-} --host=127.0.0.1 --port=8002 --max-model-len=16384
+      --gpu-memory-utilization=0.86
+      ${VLLM_REASONING_PARSER:+--reasoning-parser=${VLLM_REASONING_PARSER}}
+
+volumes:
+  postgres-data:
+  phoenix-data:
+  prometheus-data:
+  grafana-data:

@@ -1,0 +1,109 @@
+{
+  "customers": [
+    {
+      "reference": "CUST-2001",
+      "name": "Northstar Commerce Group",
+      "created_ago": {
+        "days": 420
+      }
+    },
+    {
+      "reference": "CUST-2002",
+      "name": "Lumenfield Retail",
+      "created_ago": {
+        "days": 365
+      }
+    },
+    {
+      "reference": "CUST-2003",
+      "name": "Meridian Freight Analytics",
+      "created_ago": {
+        "days": 510
+      }
+    },
+    {
+      "reference": "CUST-2004",
+      "name": "Riverton Supply Collective",
+      "created_ago": {
+        "days": 290
+      }
+    },
+    {
+      "reference": "CUST-2005",
+      "name": "Solstice Media Labs",
+      "created_ago": {
+        "days": 340
+      }
+    },
+    {
+      "reference": "CUST-2006",
+      "name": "Hearthstone Logistics",
+      "created_ago": {
+        "days": 330
+      }
+    },
+    {
+      "reference": "CUST-2007",
+      "name": "Asterline Payments",
+      "created_ago": {
+        "days": 415
+      }
+    },
+    {
+      "reference": "CUST-2008",
+      "name": "Pinebridge Health Analytics",
+      "created_ago": {
+        "days": 380
+      }
+    },
+    {
+      "reference": "CUST-2009",
+      "name": "Juniper Marketplaces",
+      "created_ago": {
+        "days": 310
+      }
+    },
+    {
+      "reference": "CUST-2010",
+      "name": "Bluehaven Manufacturing",
+      "created_ago": {
+        "days": 475
+      }
+    },
+    {
+      "reference": "CUST-2011",
+      "name": "Vela Research Systems",
+      "created_ago": {
+        "days": 290
+      }
+    }
+  ],
+  "additive_engineer_access": [
+    {
+      "engineer_username": "alice",
+      "customer_references": [
+        "CUST-2001",
+        "CUST-2002",
+        "CUST-2003",
+        "CUST-2004",
+        "CUST-2005",
+        "CUST-2006",
+        "CUST-2007",
+        "CUST-2008",
+        "CUST-2009",
+        "CUST-2010",
+        "CUST-2011"
+      ]
+    },
+    {
+      "engineer_username": "ben",
+      "customer_references": [
+        "CUST-2003",
+        "CUST-2005",
+        "CUST-2007",
+        "CUST-2009",
+        "CUST-2011"
+      ]
+    }
+  ]
+}

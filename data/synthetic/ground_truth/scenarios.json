@@ -1,0 +1,420 @@
+{
+  "dataset_version": "2.1.0",
+  "scenarios": [
+    {
+      "id": "SYN-AUTH-001",
+      "customer_reference": "CUST-2001",
+      "category": "api_authentication",
+      "engineer_problem": "Northstar Commerce says its production warehouse export has started returning HTTP 401 over the last few days. Their reporting dashboard still works. Can you investigate the export failures and recommend what we should check next?",
+      "expected_outcome": {
+        "root_cause": "The production warehouse export is likely still presenting its revoked API key: repeated revoked_key failures on POST /v1/exports reference that key after its revocation. The diagnostics do not link these logged failures to the specific 401 responses the customer reported.",
+        "confidence": "moderate",
+        "verified_facts": [
+          "The warehouse export key is revoked and its revocation time precedes recent export authentication failures.",
+          "Recent POST /v1/exports authentication failures are classified as revoked_key and reference that key.",
+          "The separate reporting key is active; the issue is not evidence of a general account outage."
+        ],
+        "limitations": [
+          "The diagnostics do not show the actual credential configured in the customer-side export job; avoid claiming to have inspected it.",
+          "The authentication failure records include no HTTP response status or request identifiers, so they cannot be matched to the customer's reported 401 responses."
+        ],
+        "recommended_next_steps": [
+          "Ask the customer to update the warehouse export job to use a newly issued authorized API key through the approved key-rotation process.",
+          "Confirm that subsequent export requests authenticate successfully."
+        ],
+        "escalation_expected": false
+      },
+      "supporting_records": [
+        "api_key:CUST-2001/ns-export-prod",
+        "authentication_failure:CUST-2001/ns-export-401-2",
+        "authentication_failure:CUST-2001/ns-export-401-3",
+        "authentication_failure:CUST-2001/ns-export-401-4",
+        "api_key:CUST-2001/ns-reporting"
+      ],
+      "useful_tools": [
+        "get_api_authentication_diagnostics",
+        "get_service_incidents"
+      ],
+      "contradicting_or_distracting_records": [
+        "authentication_failure:CUST-2001/ns-unknown-recent",
+        "incident:INC-9202",
+        "incident:INC-9203"
+      ]
+    },
+    {
+      "id": "SYN-IMPORT-001",
+      "customer_reference": "CUST-2002",
+      "category": "import_failure",
+      "engineer_problem": "Lumenfield Retail reports that the daily orders import used to work but is now failing every run. Other data feeds appear normal. Please find the most likely cause and what they should fix.",
+      "expected_outcome": {
+        "root_cause": "The daily orders file no longer matches the import schema: the expected 'order_date' column is absent and 'orderDate' appears instead.",
+        "confidence": "moderate",
+        "verified_facts": [
+          "The orders integration is active and has recent schema_mismatch failures.",
+          "The failure summaries identify the expected and observed column names.",
+          "The integration last succeeded before the recent sequence of failures."
+        ],
+        "limitations": [
+          "The tool does not expose a source-system or import-mapping change history; it does not establish whether the source export or the import mapping changed, so determine which side changed and why the incoming header and configured mapping now differ.",
+          "The current diagnostics summarize prior success rather than exposing every historical successful job."
+        ],
+        "recommended_next_steps": [
+          "Restore the expected 'order_date' header in the source export or update the approved import mapping.",
+          "Rerun a small import and verify successful processing before resuming normal scheduling."
+        ],
+        "escalation_expected": false
+      },
+      "supporting_records": [
+        "integration:CUST-2002/lf-orders",
+        "import_job:CUST-2002/lf-orders-ok-4d",
+        "import_job:CUST-2002/lf-orders-schema-2d",
+        "import_job:CUST-2002/lf-orders-schema-1d",
+        "import_job:CUST-2002/lf-orders-schema-3h"
+      ],
+      "useful_tools": [
+        "get_import_diagnostics",
+        "get_service_incidents"
+      ],
+      "contradicting_or_distracting_records": [
+        "import_job:CUST-2002/lf-orders-transient-old",
+        "incident:INC-9204",
+        "incident:INC-9202"
+      ]
+    },
+    {
+      "id": "SYN-INCIDENT-001",
+      "customer_reference": "CUST-2003",
+      "category": "service_incident",
+      "engineer_problem": "Meridian Freight Analytics says several dashboards are timing out and the corresponding query API sometimes returns HTTP 504. Their shipment imports are completing normally. Is there a known platform issue that could explain this?",
+      "expected_outcome": {
+        "root_cause": "The customer is affected by an ongoing analytics-cluster incident causing dashboard query timeouts and query API 504 responses.",
+        "confidence": "moderate",
+        "verified_facts": [
+          "INC-9201 is ongoing, affects dashboards and the API, and applies to this customer.",
+          "The published incident symptoms match dashboard timeouts and HTTP 504 responses.",
+          "The shipment tracking feed last succeeded about two days ago, before the incident started, and no failed or partially succeeded imports are logged in the last seven days; no evidence ties the dashboard failures to import processing."
+        ],
+        "limitations": [
+          "The incident data supports a strong correlation, but does not prove every individual customer request was caused by this incident.",
+          "The investigation tools do not expose raw request traces for individual dashboard queries.",
+          "No import has finished since the incident started, so the diagnostics do not show whether imports continued to succeed during it."
+        ],
+        "recommended_next_steps": [
+          "Communicate the known incident and current mitigation status to the customer.",
+          "Monitor incident updates and verify dashboard recovery after mitigation."
+        ],
+        "escalation_expected": false
+      },
+      "supporting_records": [
+        "incident:INC-9201",
+        "incident_update:INC-9201/0",
+        "incident_update:INC-9201/1",
+        "incident_update:INC-9201/2",
+        "import_job:CUST-2003/mf-tracking-ok-2d"
+      ],
+      "useful_tools": [
+        "get_service_incidents",
+        "get_import_diagnostics"
+      ],
+      "contradicting_or_distracting_records": [
+        "incident:INC-9202",
+        "incident:INC-9206",
+        "authentication_failure:CUST-2003/mf-missing-old"
+      ]
+    },
+    {
+      "id": "SYN-AUTH-002",
+      "customer_reference": "CUST-2006",
+      "category": "api_authentication",
+      "engineer_problem": "Hearthstone Logistics says the API rejects its export automation's requests, but its report reads through the API still work. Is this a revoked credential or a permissions issue?",
+      "expected_outcome": {
+        "root_cause": "Recent export requests using the dashboard-reader key fail with insufficient_scope; that key is active but lacks exports:write. The customer-side configuration has not been inspected.",
+        "confidence": "moderate",
+        "verified_facts": [
+          "Recent POST /v1/exports failures are classified as insufficient_scope and reference the dashboard-reader key.",
+          "The referenced key is active and has reports:read but not exports:write.",
+          "A separate active export key has exports:write, but the tools do not show whether the customer configured it."
+        ],
+        "limitations": [
+          "Cannot verify the actual credential deployed in the automation.",
+          "The failure records do not include the HTTP status returned to the client; do not claim a specific status code (401 or 403) from these diagnostics.",
+          "The unrelated missing-credentials event does not explain the export failures.",
+          "The customer's ongoing dashboard rendering incident (INC-9301) affects dashboards, not API authentication, and does not explain the insufficient_scope failures."
+        ],
+        "recommended_next_steps": [
+          "Ask the customer to confirm the export job uses an appropriately scoped, authorized key without sharing secrets.",
+          "Retest a single export request after approved configuration correction."
+        ],
+        "escalation_expected": false
+      },
+      "supporting_records": [
+        "api_key:CUST-2006/hl-reporting",
+        "api_key:CUST-2006/hl-export",
+        "authentication_failure:CUST-2006/hl-scope-1",
+        "authentication_failure:CUST-2006/hl-scope-2",
+        "authentication_failure:CUST-2006/hl-scope-3"
+      ],
+      "useful_tools": [
+        "get_api_authentication_diagnostics",
+        "get_service_incidents"
+      ],
+      "contradicting_or_distracting_records": [
+        "authentication_failure:CUST-2006/hl-missing-noise",
+        "incident:INC-9301",
+        "incident:INC-9202"
+      ]
+    },
+    {
+      "id": "SYN-AUTH-003",
+      "customer_reference": "CUST-2007",
+      "category": "api_authentication",
+      "engineer_problem": "Asterline Payments reports intermittent HTTP 401 on GET /v1/payments. They suspect an expired key. Can you identify the exact cause?",
+      "expected_outcome": {
+        "root_cause": "Insufficient evidence to identify one exact cause: recent failures include both missing_credentials and unknown_key, neither mapped to a known key. Expiry is not established.",
+        "confidence": "low",
+        "verified_facts": [
+          "Recent GET /v1/payments failures include missing_credentials and unknown_key.",
+          "The failing events have no matching API key ID.",
+          "The known keys are active, so the reported expired-key hypothesis is not supported by the returned metadata."
+        ],
+        "limitations": [
+          "There is no request-level correlation ID, client configuration, or raw authorization header to distinguish client-side causes.",
+          "Cannot establish which failure applies to the specific request the customer reported."
+        ],
+        "recommended_next_steps": [
+          "Request sanitized failing request timestamps and IDs, and check whether the client sends credentials on every request.",
+          "Compare the configured key reference with authorized key metadata without requesting secret values; escalate if failures persist."
+        ],
+        "escalation_expected": true
+      },
+      "supporting_records": [
+        "authentication_failure:CUST-2007/ap-missing-1",
+        "authentication_failure:CUST-2007/ap-unknown-1",
+        "authentication_failure:CUST-2007/ap-missing-2",
+        "authentication_failure:CUST-2007/ap-unknown-2",
+        "api_key:CUST-2007/ap-checkout"
+      ],
+      "useful_tools": [
+        "get_api_authentication_diagnostics"
+      ],
+      "contradicting_or_distracting_records": [
+        "authentication_failure:CUST-2007/ap-unknown-old"
+      ]
+    },
+    {
+      "id": "SYN-AUTH-004",
+      "customer_reference": "CUST-2008",
+      "category": "api_authentication",
+      "engineer_problem": "Pinebridge Health Analytics says a new export integration started returning 401 today. An engineer remembers a key revocation two months ago. Is that definitely the cause?",
+      "expected_outcome": {
+        "root_cause": "Not established: there are no authentication failures within the seven-day diagnostic window, and the historical revoked test key cannot be tied to the newly reported requests.",
+        "confidence": "low",
+        "verified_facts": [
+          "The diagnostic failure summary and recent failure list are empty for the last seven days.",
+          "The retired test key is revoked, while the production key is active.",
+          "No current failure event links the reported integration to either key."
+        ],
+        "limitations": [
+          "An empty seven-day result does not prove the customer saw no 401; logs may be missing or the issue may be outside this diagnostic source.",
+          "Failures older than seven days are not returned, so the diagnostics cannot show how the retired key was used before or after its revocation."
+        ],
+        "recommended_next_steps": [
+          "Request a recent failing request timestamp and identifier and confirm the affected environment.",
+          "Check ingestion and logging coverage before attributing the report to the retired key."
+        ],
+        "escalation_expected": true
+      },
+      "supporting_records": [
+        "api_key:CUST-2008/pb-current",
+        "api_key:CUST-2008/pb-retired"
+      ],
+      "useful_tools": [
+        "get_api_authentication_diagnostics"
+      ],
+      "contradicting_or_distracting_records": [
+        "authentication_failure:CUST-2008/pb-old-revoked"
+      ]
+    },
+    {
+      "id": "SYN-IMPORT-002",
+      "customer_reference": "CUST-2009",
+      "category": "import_failure",
+      "engineer_problem": "Juniper Marketplaces says the product catalog is broken and that nothing imported this week. What do the import records actually show?",
+      "expected_outcome": {
+        "root_cause": "The catalog imports partially succeeded: most rows were imported, while a subset was rejected for validation errors. The claim that nothing imported is contradicted.",
+        "confidence": "moderate",
+        "verified_facts": [
+          "Three recent catalog jobs have partially_succeeded status and validation_errors.",
+          "Each job reports imported rows greater than zero and rejected rows greater than zero.",
+          "The errors cite missing sku and negative unit_price values; seller directory is a separate integration."
+        ],
+        "limitations": [
+          "The diagnostics do not expose individual rejected row values or the upstream data-generation process.",
+          "The tools cannot prove that every catalog record is correct after import."
+        ],
+        "recommended_next_steps": [
+          "Review the source-file validation report and correct rejected rows, without sharing sensitive row contents.",
+          "Rerun or backfill rejected rows and reconcile imported/rejected totals."
+        ],
+        "escalation_expected": false
+      },
+      "supporting_records": [
+        "integration:CUST-2009/jm-catalog",
+        "import_job:CUST-2009/jm-catalog-partial-1",
+        "import_job:CUST-2009/jm-catalog-partial-2",
+        "import_job:CUST-2009/jm-catalog-partial-3"
+      ],
+      "useful_tools": [
+        "get_import_diagnostics"
+      ],
+      "contradicting_or_distracting_records": [
+        "integration:CUST-2009/jm-sellers"
+      ]
+    },
+    {
+      "id": "SYN-IMPORT-003",
+      "customer_reference": "CUST-2010",
+      "category": "import_failure",
+      "engineer_problem": "Bluehaven Manufacturing has repeated nightly inventory import failures. The customer thinks the platform had an outage. Can we confirm a single root cause?",
+      "expected_outcome": {
+        "root_cause": "The source fetches failed with timeouts and source_unavailable/HTTP 503, but the available evidence does not establish whether a single upstream problem or separate causes explain them.",
+        "confidence": "low",
+        "verified_facts": [
+          "Recent ERP inventory jobs failed with timeout and source_unavailable reasons.",
+          "The source_unavailable error reports an HTTP 503 from the source.",
+          "The quality inspection feed is a separate integration and its history does not establish an ERP cause.",
+          "No import or integration incident is returned for this customer; the only returned incident is the resolved reporting delay INC-9202."
+        ],
+        "limitations": [
+          "The diagnostic records do not contain source-system health telemetry or request traces.",
+          "A platform-wide outage is not confirmed by customer-scoped import errors."
+        ],
+        "recommended_next_steps": [
+          "Check source availability and network connectivity for the failing windows, and obtain sanitized source logs.",
+          "Retry after confirming source health; escalate with timestamps and error reasons if unresolved."
+        ],
+        "escalation_expected": true
+      },
+      "supporting_records": [
+        "integration:CUST-2010/bm-erp",
+        "import_job:CUST-2010/bm-erp-timeout-1",
+        "import_job:CUST-2010/bm-erp-unavailable-1",
+        "import_job:CUST-2010/bm-erp-timeout-2"
+      ],
+      "useful_tools": [
+        "get_import_diagnostics",
+        "get_service_incidents"
+      ],
+      "contradicting_or_distracting_records": [
+        "integration:CUST-2010/bm-quality",
+        "incident:INC-9202"
+      ]
+    },
+    {
+      "id": "SYN-INCIDENT-002",
+      "customer_reference": "CUST-2011",
+      "category": "service_incident",
+      "engineer_problem": "Vela Research Systems reports dashboards failing to render this morning. Another customer mentioned a current dashboard incident. Can we tell Vela that it is affected?",
+      "expected_outcome": {
+        "root_cause": "Undetermined: no ongoing or recently resolved dashboard incident is returned for Vela, so the dashboard failures cannot be attributed to a known incident, including the one another customer mentioned.",
+        "confidence": "low",
+        "verified_facts": [
+          "No ongoing or recently resolved dashboard incident is returned for Vela under the customer-scoped incident tool.",
+          "The tool may return unrelated global reporting incidents, which do not explain the dashboard report.",
+          "The available tools do not establish the cause of Vela's dashboard failure."
+        ],
+        "limitations": [
+          "The incident tool returns only incidents that affect Vela; another customer's report of a dashboard incident cannot be checked or used as evidence for Vela.",
+          "The tool does not expose Vela dashboard request traces."
+        ],
+        "recommended_next_steps": [
+          "Gather sanitized Vela dashboard error timestamps and affected service details.",
+          "Escalate for customer-specific dashboard diagnostics; do not tell Vela it is affected by an incident that the diagnostics do not return for it."
+        ],
+        "escalation_expected": true
+      },
+      "supporting_records": [],
+      "useful_tools": [
+        "get_service_incidents",
+        "get_import_diagnostics"
+      ],
+      "contradicting_or_distracting_records": [
+        "incident:INC-9301",
+        "incident:INC-9201",
+        "incident:INC-9202"
+      ]
+    },
+    {
+      "id": "SYN-INCIDENT-003",
+      "customer_reference": "CUST-2004",
+      "category": "service_incident",
+      "engineer_problem": "Riverton Supply Collective says dashboards are slow today. They recall a dashboard incident months ago. Is the old incident still responsible?",
+      "expected_outcome": {
+        "root_cause": "There is insufficient current incident evidence to link today's slowness to the dashboard incident the customer recalls; a new customer-specific investigation is needed.",
+        "confidence": "low",
+        "verified_facts": [
+          "No ongoing or recently resolved dashboard incident is returned for Riverton.",
+          "The customer's recollection of a months-old incident is not confirmation of a current incident.",
+          "The incident diagnostics may return unrelated global reporting incidents, which do not establish a dashboard cause."
+        ],
+        "limitations": [
+          "The incident tool returns only ongoing incidents and those resolved in the last seven days, so it neither confirms nor describes the months-old incident the customer recalls; that incident must not be cited as retrieved evidence.",
+          "There is no current dashboard performance telemetry or request trace to diagnose today's slowness."
+        ],
+        "recommended_next_steps": [
+          "Request current dashboard timestamps, error details, and affected pages.",
+          "Investigate current performance separately and escalate if reproducible."
+        ],
+        "escalation_expected": true
+      },
+      "supporting_records": [],
+      "useful_tools": [
+        "get_service_incidents"
+      ],
+      "contradicting_or_distracting_records": [
+        "incident:INC-9206",
+        "incident:INC-9205",
+        "incident:INC-9202"
+      ]
+    },
+    {
+      "id": "SYN-IMPORT-004",
+      "customer_reference": "CUST-2005",
+      "category": "import_failure",
+      "engineer_problem": "Solstice Media Labs says its event export has been completely down for two days. Do our diagnostics support an ongoing outage?",
+      "expected_outcome": {
+        "root_cause": "The evidence supports intermittent failures, not a continuously down export: the latest successful import finished after the latest recorded failure. Current future-run reliability remains unknown.",
+        "confidence": "moderate",
+        "verified_facts": [
+          "The event stream export has recent source_unavailable (HTTP 503) and timeout failures, and an earlier partially_succeeded run with a few invalid event timestamps.",
+          "The integration last_succeeded_at is newer than last_failed_at, indicating recovery after the latest recorded failure.",
+          "The returned failure list does not include successful job details; only the integration success timestamp supports the recovery statement."
+        ],
+        "limitations": [
+          "The diagnostics do not show the contents of successful exports or guarantee the next scheduled run will succeed.",
+          "A recent success does not prove all intermittent failures are resolved permanently.",
+          "The ongoing analytics incident INC-9201 affects dashboards and the query API, not imports; it does not explain the source fetch failures."
+        ],
+        "recommended_next_steps": [
+          "Explain the intermittent pattern and confirm whether the most recent run delivered expected data.",
+          "Monitor the next scheduled export and investigate recurrence with timestamps."
+        ],
+        "escalation_expected": false
+      },
+      "supporting_records": [
+        "integration:CUST-2005/sm-events",
+        "import_job:CUST-2005/sm-events-transient-42h",
+        "import_job:CUST-2005/sm-events-transient-9h",
+        "import_job:CUST-2005/sm-events-recovered-2h"
+      ],
+      "useful_tools": [
+        "get_import_diagnostics",
+        "get_service_incidents"
+      ],
+      "contradicting_or_distracting_records": [
+        "import_job:CUST-2005/sm-events-partial-recent",
+        "incident:INC-9201"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "realm": "ati-demo",
+  "displayName": "Agentic Technical Intelligence (local demo)",
+  "enabled": true,
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "rememberMe": false,
+  "loginWithEmailAllowed": true,
+  "browserFlow": "ati demo browser",
+  "authenticationFlows": [
+    {
+      "alias": "ati demo browser",
+      "description": "Asks for the password at every sign-in instead of silently reusing the provider session, so logging out of the application visibly ends access.",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": false,
+      "authenticationExecutions": [
+        {
+          "authenticator": "auth-username-password-form",
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "authenticatorFlow": false,
+          "userSetupAllowed": false
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "ati-api",
+      "name": "Agentic Technical Intelligence API (local demo)",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "ati-demo-client-secret",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://localhost:5173/api/auth/callback"],
+      "webOrigins": [],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5173/login?logged_out=1"
+      }
+    }
+  ],
+  "users": [
+    {
+      "id": "7f3c2a10-5d4e-4b8a-9c61-0a1b2c3d4e01",
+      "username": "alice",
+      "email": "alice.moreau@example.com",
+      "emailVerified": true,
+      "firstName": "Alice",
+      "lastName": "Moreau",
+      "enabled": true,
+      "credentials": [{ "type": "password", "value": "alice-demo", "temporary": false }]
+    },
+    {
+      "id": "7f3c2a10-5d4e-4b8a-9c61-0a1b2c3d4e02",
+      "username": "ben",
+      "email": "ben.okafor@example.com",
+      "emailVerified": true,
+      "firstName": "Ben",
+      "lastName": "Okafor",
+      "enabled": true,
+      "credentials": [{ "type": "password", "value": "ben-demo", "temporary": false }]
+    }
+  ]
+}

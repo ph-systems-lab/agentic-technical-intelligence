@@ -1,0 +1,287 @@
+{
+  "incidents": [
+    {
+      "slug": "analytics-cluster-timeouts",
+      "reference": "INC-9201",
+      "title": "Dashboard query timeouts on one analytics cluster",
+      "status": "identified",
+      "impact": "major",
+      "services": [
+        "dashboards",
+        "api"
+      ],
+      "affects_all_customers": false,
+      "affected_customer_references": [
+        "CUST-2003",
+        "CUST-2005"
+      ],
+      "summary": "A storage failover left a subset of dashboard queries on one analytics cluster timing out. The dashboard UI may display a query timeout, and the corresponding query API may return HTTP 504.",
+      "started_ago": {
+        "hours": 6
+      },
+      "resolved_ago": null,
+      "updates": [
+        {
+          "status": "investigating",
+          "posted_ago": {
+            "hours": 6
+          },
+          "message": "Investigating elevated dashboard query timeouts on one analytics cluster."
+        },
+        {
+          "status": "identified",
+          "posted_ago": {
+            "hours": 3
+          },
+          "message": "Identified query latency following a storage failover. Mitigation is underway on the affected cluster."
+        },
+        {
+          "status": "identified",
+          "posted_ago": {
+            "hours": 1
+          },
+          "message": "Query routing changes have reduced some timeouts; elevated latency remains for affected dashboards."
+        }
+      ]
+    },
+    {
+      "slug": "report-scheduler-delay",
+      "reference": "INC-9202",
+      "title": "Scheduled report delivery delayed",
+      "status": "resolved",
+      "impact": "minor",
+      "services": [
+        "reporting"
+      ],
+      "affects_all_customers": true,
+      "affected_customer_references": [],
+      "summary": "Scheduled report email delivery was delayed by up to 45 minutes during a brief scheduler backlog. Dashboard queries were unaffected.",
+      "started_ago": {
+        "days": 2
+      },
+      "resolved_ago": {
+        "days": 1,
+        "hours": 20
+      },
+      "updates": [
+        {
+          "status": "investigating",
+          "posted_ago": {
+            "days": 2
+          },
+          "message": "Investigating a backlog in scheduled report delivery."
+        },
+        {
+          "status": "resolved",
+          "posted_ago": {
+            "days": 1,
+            "hours": 20
+          },
+          "message": "The report queue has drained and delivery times have returned to normal."
+        }
+      ]
+    },
+    {
+      "slug": "historic-api-cache",
+      "reference": "INC-9203",
+      "title": "Intermittent authentication failures",
+      "status": "resolved",
+      "impact": "major",
+      "services": [
+        "authentication",
+        "api"
+      ],
+      "affects_all_customers": true,
+      "affected_customer_references": [],
+      "summary": "A stale authentication cache intermittently rejected otherwise valid API requests. The cache was refreshed and the incident resolved.",
+      "started_ago": {
+        "days": 92
+      },
+      "resolved_ago": {
+        "days": 91,
+        "hours": 22
+      },
+      "updates": [
+        {
+          "status": "investigating",
+          "posted_ago": {
+            "days": 92
+          },
+          "message": "Investigating intermittent authentication errors."
+        },
+        {
+          "status": "resolved",
+          "posted_ago": {
+            "days": 91,
+            "hours": 22
+          },
+          "message": "Authentication cache refreshed; request success rates have recovered."
+        }
+      ]
+    },
+    {
+      "slug": "historic-import-worker",
+      "reference": "INC-9204",
+      "title": "Import queue processing delays",
+      "status": "resolved",
+      "impact": "major",
+      "services": [
+        "data_imports",
+        "integrations"
+      ],
+      "affects_all_customers": false,
+      "affected_customer_references": [
+        "CUST-2002",
+        "CUST-2004"
+      ],
+      "summary": "Import workers processed queued jobs slowly during a capacity incident. Processing returned to normal after capacity was restored.",
+      "started_ago": {
+        "days": 128
+      },
+      "resolved_ago": {
+        "days": 127,
+        "hours": 20
+      },
+      "updates": [
+        {
+          "status": "investigating",
+          "posted_ago": {
+            "days": 128
+          },
+          "message": "Import queue latency is elevated for a subset of accounts."
+        },
+        {
+          "status": "resolved",
+          "posted_ago": {
+            "days": 127,
+            "hours": 20
+          },
+          "message": "Additional worker capacity restored normal import throughput."
+        }
+      ]
+    },
+    {
+      "slug": "historic-report-latency",
+      "reference": "INC-9205",
+      "title": "Reporting API elevated latency",
+      "status": "resolved",
+      "impact": "minor",
+      "services": [
+        "reporting",
+        "api"
+      ],
+      "affects_all_customers": false,
+      "affected_customer_references": [
+        "CUST-2001",
+        "CUST-2004"
+      ],
+      "summary": "Reporting API latency increased for some requests during a maintenance window; service recovered.",
+      "started_ago": {
+        "days": 37
+      },
+      "resolved_ago": {
+        "days": 36,
+        "hours": 22
+      },
+      "updates": [
+        {
+          "status": "investigating",
+          "posted_ago": {
+            "days": 37
+          },
+          "message": "Investigating reporting API latency."
+        },
+        {
+          "status": "resolved",
+          "posted_ago": {
+            "days": 36,
+            "hours": 22
+          },
+          "message": "Reporting API latency has returned to baseline."
+        }
+      ]
+    },
+    {
+      "slug": "historic-dashboard-render",
+      "reference": "INC-9206",
+      "title": "Dashboard rendering errors",
+      "status": "resolved",
+      "impact": "minor",
+      "services": [
+        "dashboards"
+      ],
+      "affects_all_customers": false,
+      "affected_customer_references": [
+        "CUST-2003",
+        "CUST-2004"
+      ],
+      "summary": "A client-side dashboard rendering issue affected some accounts and was resolved after a frontend rollback.",
+      "started_ago": {
+        "days": 185
+      },
+      "resolved_ago": {
+        "days": 184,
+        "hours": 20
+      },
+      "updates": [
+        {
+          "status": "investigating",
+          "posted_ago": {
+            "days": 185
+          },
+          "message": "Investigating dashboard rendering errors."
+        },
+        {
+          "status": "resolved",
+          "posted_ago": {
+            "days": 184,
+            "hours": 20
+          },
+          "message": "The frontend change was rolled back and dashboards render normally."
+        }
+      ]
+    },
+    {
+      "slug": "dashboard-rendering-scoped",
+      "reference": "INC-9301",
+      "title": "Dashboard render failures in one hosting region",
+      "status": "identified",
+      "impact": "major",
+      "services": [
+        "dashboards"
+      ],
+      "affects_all_customers": false,
+      "affected_customer_references": [
+        "CUST-2006"
+      ],
+      "summary": "An isolated rendering fault affects dashboards hosted in one region. Other regions are not confirmed affected.",
+      "started_ago": {
+        "hours": 9
+      },
+      "resolved_ago": null,
+      "updates": [
+        {
+          "status": "investigating",
+          "posted_ago": {
+            "hours": 9
+          },
+          "message": "Investigating dashboard rendering failures in one hosting region."
+        },
+        {
+          "status": "identified",
+          "posted_ago": {
+            "hours": 6
+          },
+          "message": "Fault localized to one hosting region; mitigation underway."
+        },
+        {
+          "status": "identified",
+          "posted_ago": {
+            "hours": 2
+          },
+          "message": "Partial recovery; some dashboards in the affected region remain unavailable."
+        }
+      ]
+    }
+  ]
+}
