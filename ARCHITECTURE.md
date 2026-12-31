@@ -2,7 +2,7 @@
 
 **Version:** 0.1  
 **Status:** Approved  
-**Last updated:** 2026-12-17
+**Last updated:** 2026-12-31
 
 **Scope:** Initial AI-powered Technical Support Investigation application
 
@@ -93,6 +93,30 @@ Limitations: reconnection recovers missed evidence, all activity, and the curren
 Investigations are designed to support cancellation, recovery, and interaction by multiple engineers. Recovery is implemented. Engineer-initiated cancellation and collaboration are required but not implemented yet.
 
 ## 3. Agent architecture
+
+The **agent harness** is the custom, domain-specific application code that controls a technical investigation around a replaceable model. It runs in the worker, with tool authorization also enforced in the MCP server. The API, frontend, knowledge domains, and inference serving belong to the broader platform.
+
+An investigation passes through the harness as follows:
+
+1. **Claim:** a worker claims the job under a lease and checks the initiating engineer's customer access ([Worker execution and recovery](#worker-execution-and-recovery)).
+2. **Decide:** the harness rebuilds a bounded context from checkpointed state and evidence, instead of accumulating a conversation. The model selects one tool or finishes, and the harness validates that decision.
+3. **Collect evidence:** the harness adds the verified customer to the tool call, and the MCP server authorizes the call again. The result is stored as evidence, and the loop returns to step 2 ([Knowledge sources and MCP](#4-knowledge-sources-and-mcp)).
+4. **Diagnose and validate:** With observed evidence, the model proposes a diagnosis. Otherwise, the application reports insufficient evidence directly. It must pass deterministic checks, and a semantic validator model then reviews it. If the validator is unavailable, the diagnosis may still be published, marked as not validated ([Diagnosis validation](#diagnosis-validation)).
+5. **Review:** engineers review the completed diagnosis with its cited evidence and can rate its accuracy. Ratings do not change the diagnosis or automatically enter evaluation datasets ([Evaluation](#evaluation)).
+
+Customer isolation, tool allowlisting, argument and citation checks, and execution budgets are enforced in code, not by prompts. The loop stops when the model finishes, a step, tool-call, or time limit is reached, or consecutive tool calls add no new evidence. Repeated invalid decisions, inference failures, or a context that cannot fit its limit fail the investigation.
+
+| Provided by LangGraph | Implemented by the application |
+| --- | --- |
+| Graph execution: running steps, routing between them, and merging state | The steps, routing rules, budgets, stopping conditions, and validation |
+| PostgreSQL checkpoint storage and resumption from a checkpoint | Job queue, leases, heartbeats, reclaiming of expired jobs, and bounded correction of rejected model output |
+| | Lease-token fencing of checkpoint writes and job completion, which rejects stale workers |
+
+*Design requirement, not implemented:* customer-facing changes require human approval and reauthorization immediately before execution. The agent currently has only read-only tools and cannot propose or execute such changes ([Human approval and audit](#human-approval-and-audit)).
+
+The harness depends on a common [inference interface](#6-inference-architecture), not a specific model. In a [documented local run](docs/validation/local-inference-e2e.md), Qwen3-8B completed eight of nine scenarios, with four assessed as correct. That run predates semantic validation and shows operation without a frontier model, not current diagnosis quality. [Tracing](docs/phoenix.md), [metrics](docs/grafana.md), and [offline evaluation](docs/phoenix.md#evaluate-investigations) make the harness's behavior inspectable and measurable.
+
+The rest of this section describes the design in detail.
 
 LangGraph manages the stateful investigation workflow, including reasoning/tool cycles, checkpointing, and pause/resume behavior.
 

@@ -8,6 +8,16 @@ authorization the model cannot bypass, local-first inference, end-to-end observa
 evaluation that reports negative results too. It is an independent engineering project on synthetic
 data, built to run locally.
 
+At its core is a custom, domain-specific, model-agnostic **agent harness**. It builds the model's
+context, authorizes and executes tool calls, enforces budgets and stopping conditions, validates
+diagnoses, and recovers interrupted work. The broader platform adds the API, web interface,
+identity, knowledge sources, inference serving, and observability.
+
+The harness does not require a frontier model. A
+[documented local run](docs/validation/local-inference-e2e.md) used Qwen3-8B on a single GPU,
+with mixed diagnosis quality. See the [agent harness overview](ARCHITECTURE.md#3-agent-architecture)
+for how it works.
+
 ## Preview
 
 > **These images show an earlier version** (workflow version 1). The interface and workflow have
