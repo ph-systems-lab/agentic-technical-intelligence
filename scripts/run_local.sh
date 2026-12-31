@@ -638,18 +638,22 @@ print_ready() {
  Traces:  $phoenix
  Metrics: $metrics
 
- Sign in as  alice / alice-demo   customers CUST-1001 (diagnostic data), CUST-1002
-             ben   / ben-demo     customer  CUST-1003
- Use a private window for the second engineer.
+ Sign in as alice / alice-demo (Demo Mode available when enabled) and try:
+   CUST-1001  API calls return 401 since the key rotation yesterday
+   CUST-1001  Our nightly SFTP import has failed every night since Monday
+   CUST-1001  Customer records from our CRM stopped syncing
+   CUST-1001  Dashboards are loading very slowly or not at all
+   CUST-1002  Our scheduled report emails are arriving hours late
 
- Problems to try with CUST-1001:
-   - API calls return 401 since the key rotation yesterday
-   - Our nightly SFTP import has failed every night since Monday
-   - Customer records from our CRM stopped syncing
-   - Dashboards are loading very slowly or not at all
+ Sign in as ben / ben-demo (standard engineer) and try:
+   CUST-1003  Our scheduled report emails are arriving hours late
+   CUST-2003  Dashboards time out and the query API sometimes returns HTTP 504
+   CUST-2005  Our event export has been completely down for two days
+   CUST-2007  GET /v1/payments intermittently returns 401; is a key expired?
+   CUST-2009  The product catalog is broken and nothing imported this week
+   CUST-2011  Dashboards have failed to render since this morning
 
- Problem to try with CUST-1002 (only a platform-wide incident applies):
-   - Our scheduled report emails are arriving hours late
+ Use a private window to sign in as both at once.
 
  Logs:  $LOG_DIR   (tail -f $LOG_DIR/worker-*.log)
  Press Ctrl+C to stop.
